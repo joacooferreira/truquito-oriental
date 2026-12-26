@@ -2,7 +2,7 @@
 <html lang="es-UY">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://*.firebaseio.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' wss://*.firebaseio.com https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
@@ -222,9 +222,10 @@
   <form id="hForm"><input id="hOtro" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Código de otro celular" placeholder="Código de otro celular"><button>Unir</button></form>
 </dialog>
 <dialog id="top"><div class="hd"><h2>El Top</h2><button class="ico" data-close="top" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div id="tChips"></div><p class="hint" id="tQue"></p><div id="tCuerpo"></div>
+  <div id="tChips"></div><p class="hint" id="tQue"></p><button class="big quiet bLogros" type="button">Rangos e insignias</button><div id="tCuerpo"></div>
   <p class="hint">Los demás ven tu nombre, tu personaje y tus totales. Contra quién jugaste no se muestra. Las partidas se suman solas cuando terminan.</p>
 </dialog>
+<dialog id="logros"><div class="hd"><h2>Rangos e insignias</h2><button class="ico" data-close="logros" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gCuerpo"></div></dialog>
 <div id="toast" role="status"></div>
 <script type="module" src="app.js"></script>
 </body>

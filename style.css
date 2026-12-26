@@ -573,3 +573,36 @@ body.tuto.celu:not(.cuatro){--cw:clamp(42px,min(19vw,calc((100dvh - var(--ch) - 
 
 #coach.largo .globo{font-size:13.8px;line-height:1.22;gap:3px;padding:6px 11px 7px}#coach.largo #cTexto b{font-size:1em}#coach.largo #cSeguir{padding-block:5px;min-height:34px}
 .version summary{cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box}.version h4{margin:12px 0 4px;font-size:1em}.version ul{margin:0;padding-left:20px;line-height:1.4}
+
+/* ---- PC: que entre en una laptop y que nada quede fuera de alcance ---- */
+.seg label,.row{position:relative} /* los radios ocultos estiraban la página y aparecía un vacío verde abajo */
+.pc .sala{overflow:hidden;grid-template-columns:minmax(340px,440px) minmax(460px,760px);grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr);align-content:stretch;column-gap:44px;row-gap:14px;padding:24px 40px}
+.pc .sala .duelo{align-self:end}.pc .sala .pie-sala{grid-row:4;align-self:start}
+.pc .sala .opc{grid-row:1/5;align-self:center;max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;padding:18px 22px;gap:16px;scrollbar-width:thin;scrollbar-color:rgba(255,220,160,.4) transparent}
+.pc .sala .pjs{grid-template-columns:repeat(6,1fr)}.pc .sala .pjs button{height:78px}
+.pc .sala .lugares{grid-template-columns:repeat(5,1fr)}.pc .sala .bordados button{width:56px;height:56px}
+.pc .sala #opcHost{grid-template-columns:1fr 1fr;gap:14px 20px}
+.pc .cab.atras{width:min(1080px,92vw);align-self:center;margin-top:auto!important}.pc .cab.atras h2{font-size:38px}
+.pc #jugar{gap:22px}.pc #jugar .modos{width:min(1080px,92vw);margin-top:0;gap:20px}.pc #jugar .cs{height:min(24dvh,170px)}.pc #jugar .cs .cara{scale:1.45;transform-origin:50% 100%}.pc #jugar [data-modo^="2"] .cara{scale:1;height:66%;align-self:end;margin:0 -16px}
+.pc #jugar .modos button{padding-bottom:20px}.pc #jugar .modos b{font-size:27px}.pc #jugar .modos small{font-size:16px}.pc #jugar .hint{max-width:none}
+.pc #home .menu{width:min(560px,60vw)}
+.pc dialog{width:min(560px,92vw);max-height:min(calc(100dvh - 48px),820px);padding:16px 28px 28px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+.pc #top{width:min(680px,92vw)}.pc #historial{width:min(760px,92vw)}.pc #ayuda{width:min(720px,92vw)}
+.pc #ajustes{width:min(920px,94vw)}.pc #ajustes[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start;column-gap:36px}.pc #ajustes .hd,.pc #ajustes #soloHost{grid-column:1/-1}.pc #ajustes section{min-width:0}.pc #ajustes section:has(.pjs){grid-row:span 2}
+.pc .sala .d4 .sp{height:min(20dvh,170px)}
+.tuto #chat{display:none!important} /* en el tutorial no hay chat: ahí va el instructor */
+body:not(.pc) .pie-sala{background:linear-gradient(rgba(13,9,7,0),#0d0907 30px)!important;padding-top:34px}
+
+/* Rangos e insignias */
+.dosb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dosb .big{font-size:18px;padding-inline:8px}.bLogros{width:auto;min-height:44px;margin:0 0 4px!important;padding:0;font:700 17px/1 Asap,sans-serif;background:none!important;box-shadow:none!important;color:var(--oro);text-decoration:underline;text-underline-offset:4px}
+.gluz{display:grid;gap:8px;margin:10px 0}.gluz div{display:grid;grid-template-columns:62px 1fr;align-items:center}.gluz strong{font:italic 800 28px/1 Asap;color:var(--oro)}
+.granks,.gins{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}.granks li{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:12px;background:rgba(0,0,0,.2);border-radius:10px;padding:8px 14px 8px 8px}
+.granks .tc{display:grid;place-items:center}.granks .marco{--d:42px}.granks .marco .cara{height:122%;margin:0 0 0 -4%}.granks b,.gins b{display:block;font-size:17px;line-height:1.2}.granks small,.gins small{color:var(--dim);font-size:15px;line-height:1.3}.granks strong{font:italic 800 24px/1 Asap;color:var(--dim)}
+.granks .soy{box-shadow:0 0 0 2.5px var(--oro)}.granks .soy strong,.granks .ya strong{color:var(--oro)}.granks li:not(.soy):not(.ya) .marco{filter:brightness(.8)}
+.gins li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:4px 0}.gins .pm{width:52px;filter:grayscale(.75) brightness(.85)}.gins .si .pm{filter:none;opacity:1}.gins em{font-style:normal;font-weight:700;font-size:14px;color:var(--oro);white-space:nowrap}
+.pc #logros{width:min(860px,92vw)}.pc .gluz{grid-template-columns:1fr 1fr;gap:10px 24px}.pc .granks,.pc .gins{grid-template-columns:1fr 1fr;gap:8px 20px}
+
+/* Tus partidas y Top en vivo */
+.mpar{list-style:none;margin:0;padding:0}.mpar li{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--linea,rgba(255,255,255,.14))}.mpar b{display:block;font-size:18px;line-height:1.2}.mpar .gano b{color:var(--oro)}.mpar div>span{display:block;font-size:16px;line-height:1.35}.mpar small{color:var(--dim);font-size:15px}.mpar .der{text-align:right}.mpar .der strong{display:block;font:italic 800 22px/1.1 Asap}
+.mpar .pms{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}.mpar .pms span{display:flex;align-items:center;gap:7px;font-size:15px}.mpar .pm{width:32px;flex:none}.mpar+.big{margin-top:12px;font-size:18px}.mpar+.big[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.tlis .nuevo{animation:cambia 1.8s ease-out}}@keyframes cambia{0%{background:rgba(255,200,40,.55)}}
