@@ -491,3 +491,5 @@ body.cuatro #mesa #deck:not(.rival){transform:none}
 .yo .marco{--d:92px;margin:34px 0 26px}.yo .marco .cara{height:122%}
 .celu #fondo{background:linear-gradient(rgba(12,8,5,.3),rgba(12,8,5,.03) 30%,rgba(12,8,5,.4) 62%),var(--bar) 50% 0/auto 68% no-repeat,#120b07}
 .pc .side b{gap:5px}.pc .side b:has(.fl:not([hidden])) :is(.nom0,.nom1){font-size:.76em!important;letter-spacing:-.01em;max-width:none}.pc .side .fl{font-size:17px}
+
+#resp .per:enabled{background:#fff7e6;color:#2a1c0c}#resp .per{font-size:16px}#ctl.per #acts>div:first-child{display:none}

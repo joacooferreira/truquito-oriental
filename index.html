@@ -44,6 +44,7 @@
     <fieldset class="eleg"><legend>Bordado del paño</legend><div class="bordados"></div></fieldset>
     <div id="opcHost"><fieldset><legend>A cuántos puntos</legend><div class="seg"><label><input type="radio" name="pts" value="20"><span>20</span></label><label><input type="radio" name="pts" value="30"><span>30</span></label><label><input type="radio" name="pts" value="40"><span>40</span></label></div></fieldset>
     <fieldset><legend>Tiempo por jugada</legend><div class="seg"><label><input type="radio" name="time" value="15"><span>15 s</span></label><label><input type="radio" name="time" value="30"><span>30 s</span></label><label><input type="radio" name="time" value="60"><span>60 s</span></label><label><input type="radio" name="time" value="0"><span>Libre</span></label></div></fieldset>
+    <fieldset><legend>Quién puede echar los perros</legend><div class="seg"><label><input type="radio" name="perros" value="atras"><span>El que pierde</span></label><label><input type="radio" name="perros" value="siempre"><span>Cualquiera</span></label><label><input type="radio" name="perros" value="no"><span>Nadie</span></label></div></fieldset>
     <label class="row"><span>Jugar con flor</span><input type="checkbox" class="sw" id="flor1"></label></div>
     <p class="hint" id="opcGuest"></p>
     <button class="big quiet" id="mirarYo" hidden>Prefiero mirar</button><button class="big quiet" id="jugarYo" hidden>Quiero jugar</button>
@@ -84,7 +85,7 @@
     </div>
     <div id="reloj"><i></i></div>
     <div id="habla" hidden aria-label="Decirle a tu compañero"></div>
-    <div id="resp"><button data-a="quiero" class="yes">Quiero</button><button data-a="noquiero" class="no">No quiero</button></div>
+    <div id="resp"><button data-a="quiero" class="yes">Quiero</button><button data-a="noquiero" class="no">No quiero</button><button data-a="pqp" class="per" hidden></button><button data-a="ppq" class="per" hidden></button></div>
     <div id="acts"></div>
   </section>
   <aside id="chat" aria-label="Chat" hidden><div class="hd"><h2>Chat</h2><button class="ico" data-close="chat" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="msgs"></div><div id="frases"></div><form id="fChat"><input id="tChat" maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="Mensaje" placeholder="Escribí algo"><button>Enviar</button></form></aside>
@@ -152,11 +153,14 @@
   <table><tr><th></th><th>Quiero</th><th>No quiero</th></tr><tr><td>Truco</td><td>2</td><td>1</td></tr><tr><td>Retruco</td><td>3</td><td>2</td></tr><tr><td>Vale cuatro</td><td>4</td><td>3</td></tr></table>
   <p>Sin truco, la mano vale 1. Solo puede subir quien dijo quiero. Si te cantan truco y todavía no jugaste carta, podés contestar con envido: el envido está primero.</p>
   <h3>Echar los perros</h3>
-  <p>Es jugarse a ciegas. Cuando termina una mano, y antes de que se reparta la otra, podés cantar todo junto: <b>contraflor al resto, falta envido y truco</b>. Se reparte y tu equipo no ve sus cartas hasta que le contesten. Tu rival sí mira las suyas, y contesta dos veces:</p>
-  <table><tr><th>Primero</th><th>Quiero</th><th>No quiero</th></tr><tr><td><b>En ley</b>: tiene flor</td><td>Si vos también tenés, gana la partida la flor más alta</td><td>Si vos también tenés, 3 por cada flor tuya</td></tr><tr><td><b>A punto</b>: no tiene flor</td><td>Falta envido</td><td>1 para vos</td></tr></table>
-  <p>Si hay flor de un solo lado, ese lado se lleva 3 por cada una, se haya querido o no. Después contesta <b>el truco</b>: quiero, no quiero o retruco. Recién ahí ves tus cartas y se juega la mano. Los puede echar cualquiera, y si quieren los dos equipos, va el que está perdiendo. Conviene cuando venís muy atrás y ya no hay mucho que perder.</p>
+  <p>También se dice <b>a ley de juego, todo dicho</b>. Es el último recurso de quien viene muy atrás: se juega todo sin mirar las cartas.</p>
+  <p><b>Cuándo:</b> entre mano y mano, antes de que se reparta. Los puede echar el equipo que va perdiendo cuando el otro ya está en buenas. Quien arma la sala puede cambiarlo para que los eche cualquiera, o nadie; ahí, si quieren los dos, va el que pierde.</p>
+  <p><b>Qué se canta:</b> todo junto, <b>contraflor al resto, falta envido y truco</b>. Se reparte y el que los echó no puede mirar sus cartas.</p>
+  <p><b>Cómo se contesta:</b> el rival mira las suyas y dice <b>en ley</b> si tiene flor o <b>a punto</b> si no tiene. En la misma frase contesta las dos cosas, primero el tanto y después el truco: quiero y quiero, quiero y paso, paso y quiero, o paso y paso. Recién entonces el que los echó mira sus cartas.</p>
+  <table><tr><th>Qué hay</th><th>Quiero el tanto</th><th>Paso el tanto</th></tr><tr><td>Flor en los dos equipos</td><td>Contraflor al resto: la más alta gana la partida</td><td>El que echó los perros cobra 3 por cada flor suya</td></tr><tr><td>Flor en uno solo</td><td colspan="2">Ese equipo cobra 3 por cada flor</td></tr><tr><td>Sin flor</td><td>Falta envido</td><td>1 para el que echó los perros</td></tr></table>
+  <p><b>El truco</b> va después. Si se quiso, la mano se juega por 2 y solo el que lo aceptó puede retrucar. Si se pasó, es 1 para el que echó los perros y se reparte de nuevo.</p>
   <h3>De a cuatro</h3>
-  <p>Juegan en pareja con quien tenés enfrente. La baza es del equipo que tiró la carta más alta y sale quien la tiró. Si empatan dos rivales, es parda y sale el que está más cerca del mano. Los tantos los empieza a decir el mano y después habla solo quien puede superar lo que dijo el otro equipo; si no puede, son buenas. Se descubre únicamente quien ganó. Si uno canta, contesta cualquiera de los dos rivales. Cada flor vale 3, así que dos flores en la misma pareja son 6. Si se juegan con con flor envido o contraflor, el equipo que gana se lleva lo que se jugó.</p>
+  <p>Juegan en pareja con quien tenés enfrente. La baza es del equipo que tiró la carta más alta y sale quien la tiró. Si empatan dos rivales, es parda y sale el mano. Los tantos los empieza a decir el mano y después habla solo quien puede superar lo que dijo el otro equipo; si no puede, son buenas. Se descubre únicamente quien ganó. Si uno canta, contesta cualquiera de los dos rivales. Cada flor vale 3, así que dos flores en la misma pareja son 6. Si se juegan con con flor envido o contraflor, el equipo que gana se lleva lo que se jugó.</p>
   <p><b>Irse al mazo:</b> si se va el pie, que es el último en jugar de su equipo, se van los dos y se pierde la mano. Si se va el otro, se va solo él: sus cartas no cuentan más y el compañero sigue solo contra los dos.</p>
   <p>Ves las cartas de tu compañero, y tus rivales también ven las suyas. Con los botones le hablás, y se escucha en toda la mesa: <b>Vení</b>, que tire una baja; <b>Tocá</b>, que cante envido; <b>Jugá</b>, que tire la mejor; <b>Gritá</b>, que cante truco. Si es un bot, hace caso, salvo que sea un disparate.</p>
   <h3>Tiempo</h3>
