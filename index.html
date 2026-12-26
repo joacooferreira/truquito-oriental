@@ -21,15 +21,35 @@
 <body data-mesa="verde">
 
 <main id="home" class="screen" hidden>
-  <div class="cab"><button class="bTop pild"><span>🏆</span><b>El Top</b></button><button id="bPerfil"><span id="pfC"></span><span><b id="pfN"></b><small id="pfS"></small></span></button></div>
+  <div class="cab"><button id="bPerfil"><span id="pfC"></span><span><b id="pfN"></b><small id="pfS"></small></span></button></div>
   <h1><img class="logo" src="logo.webp" alt="Truquito Oriental" width="943" height="635"></h1>
-  <button class="big" id="volver" hidden>Volver a la partida</button>
-  <h2 class="q">¿Qué jugamos?</h2>
+  <nav class="menu" aria-label="Menú">
+    <button class="cartel verde" id="volver" hidden><span>Volver a la partida</span></button>
+    <button class="cartel oro grande" id="mJugar"><i class="im i0"></i><span>Jugar</span></button>
+    <button class="cartel verde grande" id="mTuto"><i class="im i1"></i><span>Aprender a jugar<small id="mTutoS"></small></span></button>
+    <button class="cartel bordo bTop"><i class="im i2"></i><span>El Top</span></button>
+    <button class="cartel bordo bHist"><i class="im i3"></i><span>Mi perfil</span></button>
+    <button class="cartel bordo bAyuda"><i class="im i5"></i><span>Reglas</span></button>
+    <button class="cartel bordo" id="mAjustes"><i class="im i4"></i><span>Ajustes</span></button>
+  </nav>
+  <div class="links"><button id="mCodigo">Tengo un link o un código</button><button class="bInst" hidden>Instalar como app</button></div>
+</main>
+
+<main id="jugar" class="screen" hidden>
+  <div class="cab atras"><button class="ico volverMenu" aria-label="Volver al menú"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>¿Qué jugamos?</h2></div>
   <div id="modos" class="modos"></div>
   <p class="hint">¿Te invitaron? Abrí el link que te pasaron o poné el código acá abajo.</p>
   <details id="codigo"><summary>Tengo un link o un código</summary><form id="fCod"><input id="tCod" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Link o código de la sala" placeholder="Pegalo acá"><button>Entrar</button></form></details>
-  <div class="links"><button class="bAyuda">Reglas</button><button class="bInst" hidden>Instalar como app</button></div>
 </main>
+
+<main id="tuto" hidden>
+  <header class="tb"><button class="ico" id="tSalir" aria-label="Volver al menú"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="tTit"></b><div id="tPro" role="img"></div></div><button class="pild" id="tSes">Sesiones</button></header>
+  <section id="piz" aria-label="Pizarrón"><div></div></section>
+  <section class="prof"><button id="tProf" aria-label="Cambiar de instructor"><span></span><small>Cambiar</small></button><div id="tGlobo" class="globo" aria-live="polite"></div></section>
+  <div class="tbot"><button class="big quiet" id="tAtras">Atrás</button><button class="big" id="tSeguir">Seguir</button></div>
+</main>
+<dialog id="aula"><div class="hd"><h2 id="aulaT"></h2><button class="ico" id="aulaX" data-close="aula" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="aulaP"></div><p class="hint" id="aulaH">Los dos enseñan lo mismo, cada uno a su manera. Cambiá cuando quieras.</p><div id="aulaS"></div></dialog>
 
 <main id="espera" class="screen sala" hidden>
   <div class="duelo" id="duelo"></div>
@@ -46,6 +66,7 @@
     <fieldset class="eleg"><legend>Bordado del paño</legend><div class="bordados"></div></fieldset>
     <div id="opcHost"><fieldset><legend>A cuántos puntos</legend><div class="seg"><label><input type="radio" name="pts" value="20"><span>20</span></label><label><input type="radio" name="pts" value="30"><span>30</span></label><label><input type="radio" name="pts" value="40"><span>40</span></label></div></fieldset>
     <fieldset><legend>Tiempo por jugada</legend><div class="seg"><label><input type="radio" name="time" value="15"><span>15 s</span></label><label><input type="radio" name="time" value="30"><span>30 s</span></label><label><input type="radio" name="time" value="60"><span>60 s</span></label><label><input type="radio" name="time" value="0"><span>Libre</span></label></div></fieldset>
+    <fieldset><legend>La falta envido, si todos están en malas</legend><div class="seg"><label><input type="radio" name="falta" value="buenas"><span>Hasta las buenas</span></label><label><input type="radio" name="falta" value="todo"><span>Toda la partida</span></label></div></fieldset>
     <fieldset><legend>Quién puede echar los perros</legend><div class="seg"><label><input type="radio" name="perros" value="atras"><span>El que pierde</span></label><label><input type="radio" name="perros" value="siempre"><span>Cualquiera</span></label><label><input type="radio" name="perros" value="no"><span>Nadie</span></label></div></fieldset>
     <label class="row"><span>Jugar con flor</span><input type="checkbox" class="sw" id="flor1"></label></div>
     <p class="hint" id="opcGuest"></p>
@@ -66,6 +87,7 @@
     <div class="tools"><button class="ico bAyuda" aria-label="Reglas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.4c-.6.3-.9.7-.9 1.4M12 16.6v.1"/></svg></button><span id="ojos" hidden title="Mirando"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span></span></span><button class="ico" id="bAjustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
     <div class="side r" id="s1"><b><em class="fl" id="fl1" hidden title="Cantó flor">🌸</em><i id="n1">0</i><span class="nom1">Rival</span></b><div class="fos" id="f1"></div></div>
   </header>
+  <section id="coach" hidden aria-label="Tu instructor"><button id="cProf" aria-label="Cambiar de instructor"><span></span></button><div class="globo"><div id="cTexto" aria-live="polite"></div><div class="cb2"><button id="cAyuda">¿Qué hago?</button><button id="cSeguir" class="big" hidden>Dale</button></div></div><button class="ico" id="cSalir" aria-label="Dejar la mano"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></section>
   <section id="opp" aria-label="Rival"><div id="pj1" data-pj="1"></div><div id="oc1"></div><b class="placa" id="pl1"><em hidden>🌸</em><span class="pn1"></span><i hidden>mano</i></b><div id="oppOff" hidden><p id="offT"></p><button id="offB" class="big quiet" hidden>Que siga un bot en su lugar</button></div><div class="say" id="say1" aria-live="polite"></div><div class="emo" id="emo1"></div></section>
   <div id="pano" aria-hidden="true"></div><div id="bord" aria-hidden="true"></div>
   <section id="table" aria-label="Mesa">
@@ -132,10 +154,12 @@
   <button class="big quiet bHist">Mi perfil</button><button class="big quiet bTop">El Top</button>
   <button class="big quiet bInst" hidden>Instalar como app</button>
   <p class="hint">Cartas: Naipes libres, de Basquetteur (Wikimedia Commons), <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>, convertidas a WebP y con el dorso en otros colores. Instrumentos: FluidR3 GM, <a href="https://creativecommons.org/licenses/by/3.0/us/" target="_blank" rel="noopener">CC BY 3.0</a>. Personajes, fondo y logo: ilustraciones hechas con Gemini para este juego.</p>
+  <section><details class="version"><summary id="verN"></summary><div id="verL"></div></details></section>
 </dialog>
 
 <dialog id="ayuda"><div class="hd"><h2>Reglas</h2><button class="ico" data-close="ayuda" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p>Tres cartas cada uno. Gana la mano quien gana dos de tres. El mazo está del lado de quien repartió: si está del lado de tu rival, sos mano y salís vos.</p>
+  <button class="big quiet" id="aTuto">Mejor que me lo expliquen jugando</button>
   <h3>Jerarquía de las cartas</h3>
   <p>Las <b>piezas</b> son del palo de la muestra y le ganan a todo: 2, 4, 5, 11 y 10. Si la muestra es una de esas, el 12 de ese palo ocupa su lugar.</p>
   <div class="mini" id="aPiezas"></div>
@@ -145,8 +169,12 @@
   <p>Si empardan la primera, gana quien gane la segunda. Si empardan la segunda o la tercera, gana quien ganó la primera. Si empardan todas, gana el mano.</p>
   <h3>Envido</h3>
   <p>Se canta antes de jugar tu primera carta. Dos cartas del mismo palo suman 20 más sus números; las figuras valen 0. Una pieza vale 30 (el 2), 29 (el 4), 28 (el 5) o 27 (el 11 y el 10), más tu carta más alta. Si empatan, gana el mano.</p>
-  <table><tr><th></th><th>Quiero</th><th>No quiero</th></tr><tr><td>Envido</td><td>2</td><td>1</td></tr><tr><td>Envido, envido</td><td>4</td><td>2</td></tr><tr><td>Real envido</td><td>3</td><td>1</td></tr><tr><td>Envido, real envido</td><td>5</td><td>2</td></tr><tr><td>Falta envido</td><td colspan="2">Lo que le falta para ganar al que va primero. Si no se quiere, lo que ya estaba en juego (mínimo 1).</td></tr></table>
+  <table><tr><th></th><th>Quiero</th><th>No quiero</th></tr><tr><td>Envido</td><td>2</td><td>1</td></tr><tr><td>Envido, envido</td><td>4</td><td>2</td></tr><tr><td>Real envido</td><td>3</td><td>1</td></tr><tr><td>Envido, real envido</td><td>5</td><td>2</td></tr><tr><td>Falta envido</td><td colspan="2">Depende de cómo vayan: mirá abajo. Si no se quiere, lo que ya estaba en juego (mínimo 1).</td></tr></table>
   <p>Para revirar, respondé con otro envido en vez de decir quiero.</p>
+  <h3>Falta envido</h3>
+  <p>Se mira al equipo que <b>va adelante</b>, y la cobra quien gane el envido, sea quien sea.</p>
+  <table><tr><th>El que va adelante</th><th>Vale lo que le falta para</th><th>Ejemplo a 40</th></tr><tr><td>Está en malas</td><td>Entrar en buenas</td><td>Van 14 a 9: vale 6</td></tr><tr><td>Está en buenas</td><td>Ganar la partida</td><td>Van 32 a 18: vale 8</td></tr></table>
+  <p>Nunca vale menos que los envidos que ya se habían querido. En otras mesas, en malas se juega la partida entera: quien arma la sala lo elige.</p>
   <h3>Flor</h3>
   <p>Tres cartas del mismo palo, dos piezas, o una pieza y dos cartas del mismo palo. Vale 3 y anula el envido. Se canta sola cuando te toca. Si empatan, gana el mano.</p>
   <p>Si el otro equipo también tiene, el segundo dice <b>la mía es flor</b> y no hace falta decir nada más: se sigue jugando y las flores se cuentan al final de la mano. Se la lleva la más alta. Si no te alcanza con eso, la subís:</p>
@@ -157,6 +185,7 @@
   <h3>Echar los perros</h3>
   <p>También se dice <b>a ley de juego, todo dicho</b>. Es el último recurso de quien viene muy atrás: se juega todo sin mirar las cartas.</p>
   <p><b>Cuándo:</b> entre mano y mano, antes de que se reparta. Los puede echar el equipo que va perdiendo cuando el otro ya está en buenas. Quien arma la sala puede cambiarlo para que los eche cualquiera, o nadie; ahí, si quieren los dos, va el que pierde.</p>
+  <p><b>Quedan tirados:</b> cuando termina la mano, al que los echó se le pregunta si siguen tirados para la próxima o los levanta. Si no contesta, se levantan. Solo pueden seguir si todavía va perdiendo y el otro está en buenas.</p>
   <p><b>Qué se canta:</b> todo junto, <b>contraflor al resto, falta envido y truco</b>. Se reparte y el que los echó no puede mirar sus cartas.</p>
   <p><b>Cómo se contesta:</b> el rival mira las suyas y dice <b>en ley</b> si tiene flor o <b>a punto</b> si no tiene. En la misma frase contesta las dos cosas, primero el tanto y después el truco: quiero y quiero, quiero y paso, paso y quiero, o paso y paso. Recién entonces el que los echó mira sus cartas.</p>
   <table><tr><th>Qué hay</th><th>Quiero el tanto</th><th>Paso el tanto</th></tr><tr><td>Flor en los dos equipos</td><td>Contraflor al resto: la más alta gana la partida</td><td>El que echó los perros cobra 3 por cada flor suya</td></tr><tr><td>Flor en uno solo</td><td colspan="2">Ese equipo cobra 3 por cada flor</td></tr><tr><td>Sin flor</td><td>Falta envido</td><td>1 para el que echó los perros</td></tr></table>
@@ -175,14 +204,14 @@
   <details><summary>¿Se puede mentir con los puntos?</summary><p>No. El juego calcula el envido y la flor de cada uno y los canta solo. “Tus puntos” te muestra los tuyos, y tu rival no se entera.</p></details>
   <details><summary>¿Puedo no cantar la flor?</summary><p>No, se canta sola. Si los dos tienen, tocá “La mía es flor” y se cuentan al final de la mano, o subila con con flor envido, contraflor o contraflor al resto. “Con flor me achico” es para cuando te la subieron y no querés.</p></details>
   <details><summary>¿Hasta cuándo puedo cantar envido?</summary><p>Hasta jugar tu primera carta, y siempre que nadie haya querido un truco. No importa si tu rival ya jugó la suya.</p></details>
-  <details><summary>¿Cuánto vale la falta envido?</summary><p>Lo que le falta para ganar al que va primero. A 40, si el que va primero tiene 25, vale 15.</p></details>
+  <details><summary>¿Cuánto vale la falta envido?</summary><p>Si el que va adelante está en malas, lo que le falta para entrar en buenas: a 40, con 0 a 0 vale 20. Si ya está en buenas, lo que le falta para ganar: con 25, vale 15. En la sala se puede cambiar para que siempre sea la partida entera.</p></details>
   <details><summary>¿Quién puede cantar retruco?</summary><p>Quien quiso el truco: al contestar o más adelante, en su turno. Después, vale cuatro le toca al otro.</p></details>
   <details><summary>¿Qué pasa si me voy al mazo?</summary><p>Tu rival se lleva lo que valía la mano. Si te habían cantado envido y no contestaste, cobra también el no querido. De a cuatro, si no sos el pie te vas solo y tu compañero sigue.</p></details>
   <details><summary>¿Quién sale después de una parda?</summary><p>El mano.</p></details>
   <details><summary>¿Por qué veo las cartas de mi rival al final?</summary><p>Porque ganó el envido o la flor, y los tantos se muestran.</p></details>
   <details><summary>¿Y si se me corta internet o cierro la página?</summary><p>La partida queda guardada. Abrí el mismo link, en el mismo navegador, y seguís donde estabas.</p></details>
 </dialog>
-<dialog id="cuenta"><h2>Creá tu jugador</h2><p class="hint">Queda guardado acá, con tu historial y tus estadísticas. Después podés cambiar el nombre sin perder nada. Tu nombre y tus totales aparecen en el Top, que ven los demás jugadores; se puede apagar ahí mismo.</p>
+<dialog id="cuenta"><h2>Creá tu jugador</h2><p class="hint">Queda guardado acá, con tu historial y tus estadísticas. Después podés cambiar el nombre sin perder nada. Tu nombre y tus totales aparecen en el Top, que ven los demás jugadores.</p>
   <form id="fCuenta"><input id="cNom" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="Tu nombre" placeholder="Tu nombre"><div class="pjs"></div><button class="big">Listo</button></form>
   <button class="big quiet" id="cTengo">Ya tengo uno en otro celular</button></dialog>
 <dialog id="historial"><div class="hd"><h2>Mi perfil</h2><button class="ico" data-close="historial" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -194,7 +223,6 @@
 </dialog>
 <dialog id="top"><div class="hd"><h2>El Top</h2><button class="ico" data-close="top" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="tChips"></div><p class="hint" id="tQue"></p><div id="tCuerpo"></div>
-  <label class="row"><span>Aparecer en el Top</span><input type="checkbox" class="sw" id="tVer"></label>
   <p class="hint">Los demás ven tu nombre, tu personaje y tus totales. Contra quién jugaste no se muestra. Las partidas se suman solas cuando terminan.</p>
 </dialog>
 <div id="toast" role="status"></div>
