@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0907">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Truquito Oriental">
+<meta property="og:image" content="https://joacooferreira.github.io/truquito-oriental/portada.jpg">
+<meta property="og:description" content="Entrá a la mesa. Truco uruguayo en vivo, 1 contra 1 o 2 contra 2.">
+<link rel="icon" href="icono.png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<title>Truquito Oriental</title>
+</head>
+<body data-mesa="verde">
+
+<main id="home" class="screen" hidden>
+  <button id="bPerfil"><span id="pfC"></span><span><b id="pfN"></b><small id="pfS"></small></span></button>
+  <h1><img class="logo" src="logo.webp" alt="Truquito Oriental" width="943" height="635"></h1>
+  <button class="big" id="volver" hidden>Volver a la partida</button>
+  <h2 class="q">¿Qué jugamos?</h2>
+  <div id="modos" class="modos"></div>
+  <p class="hint">¿Te invitaron? Abrí el link que te pasaron o poné el código acá abajo.</p>
+  <details id="codigo"><summary>Tengo un link o un código</summary><form id="fCod"><input id="tCod" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Link o código de la sala" placeholder="Pegalo acá"><button>Entrar</button></form></details>
+  <div class="links"><button class="bAyuda">Reglas</button><button class="bInst" hidden>Instalar como app</button></div>
+</main>
+
+<main id="espera" class="screen sala" hidden>
+  <div class="duelo" id="duelo"></div>
+  <div id="invitar"><p class="hint" id="invT"></p><output id="link"></output><div class="two"><button class="big" id="share">Pasar el link</button><button class="big quiet" id="copy">Copiar</button></div></div>
+  <button class="big quiet" id="rotar" hidden>Cambiar equipos</button>
+  <div class="opc">
+    <fieldset id="modoF"><legend>Qué jugamos</legend><div id="modo" class="modos chico"></div></fieldset>
+    <fieldset id="nivF" hidden><legend>Qué tan bravos los bots</legend><div class="seg niveles" id="nivel"></div></fieldset>
+    <label class="row eleg"><span>Tu nombre</span><input id="nombre" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="Tu nombre"></label>
+    <fieldset class="eleg"><legend>Tu personaje</legend><div class="pjs"></div></fieldset>
+    <div class="par eleg"><fieldset><legend>Tu mazo</legend><div class="mazos"></div></fieldset>
+    <fieldset><legend>Tu mesa</legend><div class="colores"></div></fieldset></div>
+    <div id="opcHost"><fieldset><legend>A cuántos puntos</legend><div class="seg"><label><input type="radio" name="pts" value="20"><span>20</span></label><label><input type="radio" name="pts" value="30"><span>30</span></label><label><input type="radio" name="pts" value="40"><span>40</span></label></div></fieldset>
+    <fieldset><legend>Tiempo por jugada</legend><div class="seg"><label><input type="radio" name="time" value="15"><span>15 s</span></label><label><input type="radio" name="time" value="30"><span>30 s</span></label><label><input type="radio" name="time" value="60"><span>60 s</span></label><label><input type="radio" name="time" value="0"><span>Libre</span></label></div></fieldset>
+    <label class="row"><span>Jugar con flor</span><input type="checkbox" class="sw" id="flor1"></label></div>
+    <p class="hint" id="opcGuest"></p>
+    <button class="big quiet" id="mirarYo" hidden>Prefiero mirar</button><button class="big quiet" id="jugarYo" hidden>Quiero jugar</button>
+  </div>
+  <div class="pie-sala"><p id="falta" aria-live="polite"></p><div class="botones"><div class="seg" id="listo"><label><input type="radio" name="lis" id="lNo"><span>No listo</span></label><label><input type="radio" name="lis" id="lSi"><span>Listo</span></label></div><button class="big" id="empezar">Empezar</button></div></div>
+</main>
+
+<main id="aviso" class="screen" hidden>
+  <h2 id="avisoT"></h2><p id="avisoP"></p>
+  <button class="big" id="avisoB"></button>
+</main>
+
+<main id="mesa" hidden>
+  <div id="fondo" aria-hidden="true"></div>
+  <header>
+    <div class="side" id="s0"><b><div class="mini0" data-pj="0"></div><span class="nom0">Vos</span><i id="n0">0</i><em class="fl" id="fl0" hidden title="Cantó flor">🌸</em></b><div class="fos" id="f0"></div></div>
+    <div class="tools"><button class="ico bAyuda" aria-label="Reglas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.4c-.6.3-.9.7-.9 1.4M12 16.6v.1"/></svg></button><span id="ojos" hidden title="Mirando"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span></span></span><button class="ico" id="bAjustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
+    <div class="side r" id="s1"><b><em class="fl" id="fl1" hidden title="Cantó flor">🌸</em><i id="n1">0</i><span class="nom1">Rival</span></b><div class="fos" id="f1"></div></div>
+  </header>
+  <section id="opp" aria-label="Rival"><div id="pj1" data-pj="1"></div><div id="oc1"></div><b class="placa" id="pl1"><em hidden>🌸</em><span class="pn1"></span><i hidden>mano</i></b><div id="oppOff" hidden><p id="offT"></p><button id="offB" class="big quiet" hidden>Que siga un bot en su lugar</button></div><div class="say" id="say1" aria-live="polite"></div><div class="emo" id="emo1"></div></section>
+  <div id="pano" aria-hidden="true"></div>
+  <section id="table" aria-label="Mesa">
+    <div class="lado izq"><div id="pj3" class="pjl" data-pj="3"></div><div id="oc3" class="ocl"></div><b class="placa" id="pl3"><em hidden>🌸</em><span class="pn3"></span><i hidden>mano</i></b><div class="say" id="say3" aria-live="polite"></div><div class="emo" id="emo3"></div></div>
+    <div id="tricks"></div>
+    <div class="lado der"><div id="pj2" class="pjl" data-pj="2"></div><div id="oc2" class="ocl"></div><b class="placa" id="pl2"><em hidden>🌸</em><span class="pn2"></span><i hidden>mano</i></b><div class="say" id="say2" aria-live="polite"></div><div class="emo" id="emo2"></div></div>
+    <div id="deck"><div class="dk"><img id="muestra" class="cf" alt=""><span id="mch"></span><img class="mz" alt="Mazo"></div><span id="rol"></span></div>
+    <p id="sinRed" hidden>Te quedaste sin conexión. Cuando vuelva, seguís donde estabas.</p>
+    <div id="florB" hidden aria-live="assertive"></div>
+    <div id="gain" aria-live="polite"></div>
+  </section>
+  <section id="me" aria-label="Tus cartas"><div id="pj0" data-pj="0"></div><div id="hand"></div><div class="say" id="say0"></div><div class="emo" id="emo0"></div></section>
+  <section id="ctl">
+    <div id="bar">
+      <button class="ico" id="bEmo" aria-label="Reacciones" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14.5c1 1.4 2.4 2 4 2s3-.6 4-2M9 9.5v.5M15 9.5v.5"/></svg></button>
+      <p id="st"><strong></strong><span></span></p><i id="seg" aria-label="Segundos para jugar"></i>
+      <button class="ico" id="bChat" aria-label="Chat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg><em id="unread" hidden></em></button>
+      <div id="emos" hidden></div>
+    </div>
+    <div id="reloj"><i></i></div>
+    <div id="habla" hidden aria-label="Decirle a tu compañero"></div>
+    <div id="resp"><button data-a="quiero" class="yes">Quiero</button><button data-a="noquiero" class="no">No quiero</button></div>
+    <div id="acts"></div>
+  </section>
+  <aside id="chat" aria-label="Chat" hidden><div class="hd"><h2>Chat</h2><button class="ico" data-close="chat" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="msgs"></div><div id="frases"></div><form id="fChat"><input id="tChat" maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="Mensaje" placeholder="Escribí algo"><button>Enviar</button></form></aside>
+  <div id="jugadas" hidden aria-label="Lo que se jugó"><div></div></div>
+  <div id="fin" hidden><div>
+    <h2></h2><p id="finP"></p><p id="finH" hidden></p>
+    <div class="podio"><div id="pd0"><div class="fp" data-pj="0"></div><b class="pn0"></b><ul id="pr0"></ul></div><div id="pd1"><div class="fp" data-pj="1"></div><b class="pn1"></b><ul id="pr1"></ul></div><div id="pd2"><div class="fp" data-pj="2"></div><b class="pn2"></b><ul id="pr2"></ul></div><div id="pd3"><div class="fp" data-pj="3"></div><b class="pn3"></b><ul id="pr3"></ul></div></div>
+    <section id="mentira"><h3>La mejor mentira</h3><div id="rp"><div class="rpj"></div><div class="rcs"></div><div class="rsay"></div></div><p id="rpT"></p><button class="big quiet" id="rpB">Ver de nuevo</button></section>
+    <button class="big" id="revancha">Revancha</button><button class="big quiet" id="aSala">Volver a la sala</button><button class="big quiet" id="cerrarFin">Ver la mesa</button>
+  </div></div>
+</main>
+
+<dialog id="ajustes"><div class="hd"><h2>Ajustes</h2><button class="ico" data-close="ajustes" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <section id="soloHost" hidden><h3>Partida</h3><div class="enPartida">
+    <div class="row"><span>Puntos</span><div class="seg" id="segPts2"><label><input type="radio" name="pts2" value="20"><span>20</span></label><label><input type="radio" name="pts2" value="30"><span>30</span></label><label><input type="radio" name="pts2" value="40"><span>40</span></label></div></div>
+    <label class="row"><span>Con flor</span><input type="checkbox" class="sw" id="flor2"></label>
+    <p class="lab">Tiempo por jugada</p><div class="seg"><label><input type="radio" name="time2" value="15"><span>15 s</span></label><label><input type="radio" name="time2" value="30"><span>30 s</span></label><label><input type="radio" name="time2" value="60"><span>60 s</span></label><label><input type="radio" name="time2" value="0"><span>Libre</span></label></div>
+    <div id="nivF2"><p class="lab">Qué tan bravos los bots</p><div class="seg niveles" id="nivel2"></div></div>
+    <button class="big no" id="reiniciar">Reiniciar partida</button><p class="hint" id="reHint">Todos vuelven a 0 con las opciones de arriba. Solo vos ves este botón.</p>
+    <button class="big quiet" id="aSala2">Volver a la sala para cambiar de modo</button></div>
+    <button class="big quiet" id="share2">Pasar el link de nuevo</button>
+  </section>
+  <section><h3>Tu personaje</h3><label class="row"><span>Nombre</span><input id="nombre2" maxlength="14" autocomplete="off" aria-label="Tu nombre" placeholder="Tu nombre"></label><div class="pjs"></div></section>
+  <section><h3>Tu mazo</h3><div class="mazos"></div></section>
+  <section><h3>Mesa</h3><div class="colores"></div></section>
+  <section><h3>Sonido</h3>
+    <label class="row"><span>Música</span><input type="checkbox" class="sw" data-s="musica"></label>
+    <label class="row"><span>Volumen de la música</span><input type="range" min="0" max="100" data-s="volumen"></label>
+    <label class="row"><span>Efectos</span><input type="checkbox" class="sw" data-s="efectos"></label>
+    <label class="row" id="rVib"><span>Vibrar cuando te toca</span><input type="checkbox" class="sw" data-s="vibrar"></label>
+  </section>
+  <section><h3>Pantalla</h3>
+    <div class="row"><span>Vista</span><div class="seg vis"><label><input type="radio" name="vista" value="auto"><span>Automática</span></label><label><input type="radio" name="vista" value="celu"><span>Celular</span></label><label><input type="radio" name="vista" value="pc"><span>PC</span></label></div></div>
+    <p class="hint" id="hVista" hidden>La vista de PC necesita la pantalla acostada. Girá el celular.</p>
+    <label class="row" id="rFull"><span>Pantalla completa</span><input type="checkbox" class="sw" id="full"></label>
+    <p class="hint" id="hFull" hidden>En iPhone, para verlo en pantalla completa: Compartir, Agregar a inicio.</p>
+    <label class="row"><span>Animaciones</span><input type="checkbox" class="sw" data-s="anim"></label>
+    <label class="row"><span>Ver reacciones del rival</span><input type="checkbox" class="sw" data-s="reacciones"></label>
+  </section>
+  <button class="big quiet bHist">Mi perfil</button>
+  <button class="big quiet bInst" hidden>Instalar como app</button>
+  <p class="hint">Cartas: Naipes libres, de Basquetteur (Wikimedia Commons), <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>, convertidas a WebP y con el dorso en otros colores. Instrumentos: FluidR3 GM, <a href="https://creativecommons.org/licenses/by/3.0/us/" target="_blank" rel="noopener">CC BY 3.0</a>. Personajes, fondo y logo: ilustraciones hechas con Gemini para este juego.</p>
+</dialog>
+
+<dialog id="ayuda"><div class="hd"><h2>Reglas</h2><button class="ico" data-close="ayuda" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p>Tres cartas cada uno. Gana la mano quien gana dos de tres. El mazo está del lado de quien repartió: si está del lado de tu rival, sos mano y salís vos.</p>
+  <h3>Jerarquía de las cartas</h3>
+  <p>Las <b>piezas</b> son del palo de la muestra y le ganan a todo: 2, 4, 5, 11 y 10. Si la muestra es una de esas, el 12 de ese palo ocupa su lugar.</p>
+  <div class="mini" id="aPiezas"></div>
+  <p>Después van las <b>matas</b>:</p><div class="mini" id="aMatas"></div>
+  <p>Y después, de cualquier palo (dos del mismo número empardan):</p><div class="mini chico" id="aComun"></div>
+  <h3>Pardas</h3>
+  <p>Si empardan la primera, gana quien gane la segunda. Si empardan la segunda o la tercera, gana quien ganó la primera. Si empardan todas, gana el mano.</p>
+  <h3>Envido</h3>
+  <p>Se canta antes de jugar tu primera carta. Dos cartas del mismo palo suman 20 más sus números; las figuras valen 0. Una pieza vale 30 (el 2), 29 (el 4), 28 (el 5) o 27 (el 11 y el 10), más tu carta más alta. Si empatan, gana el mano.</p>
+  <table><tr><th></th><th>Quiero</th><th>No quiero</th></tr><tr><td>Envido</td><td>2</td><td>1</td></tr><tr><td>Envido, envido</td><td>4</td><td>2</td></tr><tr><td>Real envido</td><td>3</td><td>1</td></tr><tr><td>Envido, real envido</td><td>5</td><td>2</td></tr><tr><td>Falta envido</td><td colspan="2">Lo que le falta para ganar al que va primero. Si no se quiere, lo que ya estaba en juego (mínimo 1).</td></tr></table>
+  <p>Para revirar, respondé con otro envido en vez de decir quiero.</p>
+  <h3>Flor</h3>
+  <p>Tres cartas del mismo palo, dos piezas, o una pieza y dos cartas del mismo palo. Vale 3 y anula el envido. Se canta sola cuando te toca. Si empatan, gana el mano.</p>
+  <table><tr><th>Si los dos tienen</th><th>Quiero</th><th>Me achico</th></tr><tr><td>Flor</td><td>3, y se comparan</td><td>3, sin mostrar la tuya</td></tr><tr><td>Con flor envido</td><td>5</td><td>3</td></tr><tr><td>Contraflor</td><td>6</td><td>3, o 5 después de con flor envido</td></tr><tr><td>Contraflor al resto</td><td>La partida</td><td>Lo que ya estaba en juego</td></tr></table>
+  <h3>Truco</h3>
+  <table><tr><th></th><th>Quiero</th><th>No quiero</th></tr><tr><td>Truco</td><td>2</td><td>1</td></tr><tr><td>Retruco</td><td>3</td><td>2</td></tr><tr><td>Vale cuatro</td><td>4</td><td>3</td></tr></table>
+  <p>Sin truco, la mano vale 1. Solo puede subir quien dijo quiero. Si te cantan truco y todavía no jugaste carta, podés contestar con envido: el envido está primero.</p>
+  <h3>De a cuatro</h3>
+  <p>Juegan en pareja con quien tenés enfrente. La baza es del equipo que tiró la carta más alta y sale quien la tiró. Si empatan dos rivales, es parda y sale el que está más cerca del mano. Los puntos del envido son los del mejor de cada pareja. Si uno canta, contesta cualquiera de los dos rivales. Cada flor vale 3, así que dos flores en la misma pareja son 6. Irse al mazo vale por los dos.</p>
+  <p>Ves las cartas de tu compañero, y tus rivales también ven las suyas. Con los botones le hablás, y se escucha en toda la mesa: <b>Vení</b>, que tire una baja; <b>Tocá</b>, que cante envido; <b>Jugá</b>, que tire la mejor; <b>Gritá</b>, que cante truco. Si es un bot, hace caso, salvo que sea un disparate.</p>
+  <h3>Tiempo</h3>
+  <p>Hay 30 segundos para jugar o contestar, salvo que quien creó la sala elija otro tiempo. Si se vencen, es una advertencia. Con la tercera en la misma partida, gana el otro. Si alguien se desconecta, el reloj se pausa y no hay advertencia.</p>
+  <h3>Dudas</h3>
+  <details><summary>¿Los bots ven mis cartas?</summary><p>No. Deciden con lo mismo que vería una persona en su lugar: sus cartas, la mesa y lo que se cantó. Mienten, dudan y se fijan si cantás seguido.</p></details>
+  <details><summary>¿La dificultad cambia las cartas?</summary><p>No. Se mezcla y se reparte igual en todos los niveles. Cambia cuánto piensan, cuánto mienten y cuánto se equivocan.</p></details>
+  <details><summary>¿Se puede mirar una partida?</summary><p>Sí, con el mismo link. Si la mesa está llena entrás a mirar, y si no, tocá “Prefiero mirar”. No se ven las cartas en mano de nadie.</p></details>
+  <details><summary>¿Se puede mentir con los puntos?</summary><p>No. El juego calcula el envido y la flor de cada uno y los canta solo. “Tus puntos” te muestra los tuyos, y tu rival no se entera.</p></details>
+  <details><summary>¿Puedo no cantar la flor?</summary><p>No, se canta sola. Si los dos tienen, el segundo dice “la mía también es flor” y se comparan, o se achica con “con flor me achico”, o la sube con con flor envido, contraflor o contraflor al resto.</p></details>
+  <details><summary>¿Hasta cuándo puedo cantar envido?</summary><p>Hasta jugar tu primera carta, y siempre que nadie haya querido un truco. No importa si tu rival ya jugó la suya.</p></details>
+  <details><summary>¿Cuánto vale la falta envido?</summary><p>Lo que le falta para ganar al que va primero. A 40, si el que va primero tiene 25, vale 15.</p></details>
+  <details><summary>¿Quién puede cantar retruco?</summary><p>Quien quiso el truco: al contestar o más adelante, en su turno. Después, vale cuatro le toca al otro.</p></details>
+  <details><summary>¿Qué pasa si me voy al mazo?</summary><p>Tu rival se lleva lo que valía la mano. Si te habían cantado envido y no contestaste, cobra también el no querido.</p></details>
+  <details><summary>¿Quién sale después de una parda?</summary><p>El mano.</p></details>
+  <details><summary>¿Por qué veo las cartas de mi rival al final?</summary><p>Porque ganó el envido o la flor, y los tantos se muestran.</p></details>
+  <details><summary>¿Y si se me corta internet o cierro la página?</summary><p>La partida queda guardada. Abrí el mismo link, en el mismo navegador, y seguís donde estabas.</p></details>
+</dialog>
+<dialog id="cuenta"><h2>Creá tu jugador</h2><p class="hint">Queda guardado acá, con tu historial y tus estadísticas. Después podés cambiar el nombre sin perder nada.</p>
+  <form id="fCuenta"><input id="cNom" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="Tu nombre" placeholder="Tu nombre"><div class="pjs"></div><button class="big">Listo</button></form>
+  <button class="big quiet" id="cTengo">Ya tengo uno en otro celular</button></dialog>
+<dialog id="historial"><div class="hd"><h2>Mi perfil</h2><button class="ico" data-close="historial" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="hCuerpo"></div>
+  <h3>Usar mi jugador en otro lado</h3>
+  <p class="hint">En el otro celular o en la compu, abrí Mi perfil y poné este código: te llevás el nombre, el personaje y todas las estadísticas. Hace falta también entre Safari y el ícono de inicio, que guardan cosas separadas. No lo compartas, porque quien lo tenga puede cambiar tu historial.</p>
+  <output id="hClave"></output><button class="big quiet" id="hCopiar">Copiar el código</button>
+  <form id="hForm"><input id="hOtro" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Código de otro celular" placeholder="Código de otro celular"><button>Unir</button></form>
+</dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
