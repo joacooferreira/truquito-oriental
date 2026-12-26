@@ -103,7 +103,7 @@ header{grid-row:1}#mesa>#opp{grid-row:2}#table{grid-row:3}#me{grid-row:4}#ctl{gr
 #tricks{display:grid;grid-template-columns:repeat(3,var(--cw));justify-content:center;gap:clamp(4px,1.6vw,18px)}
 .tk{position:relative;height:calc(var(--cw)*2.12)}
 .tk img{position:absolute;width:100%;border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.12);transition:filter .25s}
-.tk .o{top:0}.tk .m{bottom:0}
+.tk>.p1{top:0}.tk>.p0{bottom:0}
 .tk .top{z-index:1}.tk.done .lose{filter:brightness(.62)}
 #deck{align-self:end;text-align:center;width:calc(var(--cw)*1.28)}
 #deck.rival{align-self:start;transform:translateY(calc(var(--cw)*-.3))}
@@ -387,17 +387,17 @@ body.cuatro:not(.pc){--cw:clamp(42px,min(16.4vw,calc((100dvh - env(safe-area-ins
 .cuatro{--pw:calc(var(--cw)*.86)}.pc.cuatro{--pw:calc(var(--cw)*1.02)}
 .cuatro #table{cursor:pointer}
 .cuatro .tk{position:absolute;inset:0;height:auto;transform:none!important;pointer-events:none}
-.cuatro .tk .pc{position:absolute;width:var(--pw);--s:calc(var(--pw)*.36)}
+.cuatro .tk .naipe{position:absolute;width:var(--pw);--s:calc(var(--pw)*.36)}
 .cuatro .tk img{position:static;width:100%;border-radius:5px;box-shadow:0 1px 3px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.14);transition:filter .25s,box-shadow .2s}
 .cuatro .tk:nth-child(1){--k:-1}.cuatro .tk:nth-child(2){--k:0}.cuatro .tk:nth-child(3){--k:1}
-.cuatro .tk .o,.cuatro .tk .m{left:calc(50% - var(--pw)/2 + var(--k)*var(--s))}.cuatro .tk .o{top:0}.cuatro .tk .m{bottom:0}
-.cuatro .tk .i{left:calc(var(--cw)*1.3 + (var(--k) + 1)*var(--s))}.cuatro .tk .d{right:calc(var(--cw)*1.3 + (1 - var(--k))*var(--s))}.cuatro .tk .i,.cuatro .tk .d{top:calc(50% - var(--pw)*.77)}
-.cuatro .tk .o{z-index:1}.cuatro .tk .i,.cuatro .tk .d{z-index:2}.cuatro .tk .m{z-index:3}
+.cuatro .tk>.p1,.cuatro .tk>.p0{left:calc(50% - var(--pw)/2 + var(--k)*var(--s))}.cuatro .tk>.p1{top:0}.cuatro .tk>.p0{bottom:0}
+.cuatro .tk>.p3{left:calc(var(--cw)*1.3 + (var(--k) + 1)*var(--s))}.cuatro .tk>.p2{right:calc(var(--cw)*1.3 + (1 - var(--k))*var(--s))}.cuatro .tk>.p3,.cuatro .tk>.p2{top:calc(50% - var(--pw)*.77)}
+.cuatro .tk>.p1{z-index:1}.cuatro .tk>.p3,.cuatro .tk>.p2{z-index:2}.cuatro .tk>.p0{z-index:3}
 .cuatro .tk.done .top img{box-shadow:0 0 0 3px var(--oro),0 3px 8px rgba(0,0,0,.5)}.cuatro .tk .lose{filter:none}.cuatro .tk.done .lose img{filter:brightness(.72)}
 .cuatro .tk.vieja .top img,.cuatro .tk.vieja .lose img{filter:brightness(.86);box-shadow:0 1px 3px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.14)}
 .cuatro .tk span{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:3px 12px}.cuatro .tk.vieja span{display:none}
 .chapa{position:absolute;left:0;top:0;display:grid;justify-items:center;gap:1px;background:#fffaf0;color:#1b120b;font:700 14px/1 Asap;padding:3px 2px 4px;border-radius:5px 0 5px 0;width:calc(var(--pw)*.36);box-shadow:1px 1px 2px rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
-.chapa i{mix-blend-mode:multiply;width:14px;height:14px;background:url(palos.webp) 0 0/400% 100% no-repeat}.chapa.b i{background-position-x:33.33%}.chapa.e i{background-position-x:66.67%}.chapa.c i{background-position-x:100%}
+.chapa i{mix-blend-mode:multiply;width:14px;height:14px;background:url(palos.webp) 0 0/400% 100% no-repeat}.chapa.palo-b i{background-position-x:33.33%}.chapa.palo-e i{background-position-x:66.67%}.chapa.palo-c i{background-position-x:100%}
 .cuatro .tk.vieja .top .chapa{background:var(--oro)}
 .pc.cuatro .chapa{font-size:20px}.pc.cuatro .chapa i{width:21px;height:21px}
 /* La muestra dada vuelta y el mazo cruzado arriba, a la derecha de quien repartió */
@@ -415,6 +415,63 @@ body.cuatro:not(.pc){--cw:clamp(42px,min(16.4vw,calc((100dvh - env(safe-area-ins
 body.apaisado.cuatro{--cw:clamp(40px,calc((100dvh - 24px)/6),84px)}
 .pc.cuatro #deck.d0{left:calc(50% + var(--cw)*2.35);top:calc(100% + var(--cw)*.1)}.pc.cuatro #deck.d1{left:calc(50% - var(--cw)*3.1);top:calc(var(--cw)*-1.3)}
 .pc.cuatro #deck.d2{right:calc(2% + var(--cw)*.1);top:calc(var(--cw)*2.35)}.pc.cuatro #deck.d3{left:calc(2% + var(--cw)*.1);top:calc(var(--cw)*2.35)}
-.pc.cuatro .tk .i{left:calc(2% + var(--cw)*1.85 + (var(--k) + 1)*var(--s))}.pc.cuatro .tk .d{right:calc(2% + var(--cw)*1.85 + (1 - var(--k))*var(--s))}.pc.cuatro #pj0{left:auto;right:calc(50% + var(--cw)*2.4)}
+.pc.cuatro .tk>.p3{left:calc(2% + var(--cw)*1.85 + (var(--k) + 1)*var(--s))}.pc.cuatro .tk>.p2{right:calc(2% + var(--cw)*1.85 + (1 - var(--k))*var(--s))}.pc.cuatro #pj0{left:auto;right:calc(50% + var(--cw)*2.4)}
 .cuatro:not(.pc) .placa.dio::after{content:none}
 .celu #st{padding-right:22px;padding-left:22px}
+#dejadas{position:absolute;inset:0;pointer-events:none;z-index:4}#dejadas img{position:absolute;border-radius:5px}
+.placa span{padding-right:1px}
+/* Si una imagen no carga, la carta igual se lee */
+#hand button{position:relative;background:#fffaf0;border-radius:8px}#hand button>.chapa{width:46%;font-size:24px;left:50%;top:50%;translate:-50% -50%;background:none;box-shadow:none}#hand button>.chapa i{width:30px;height:30px}#hand button>img{position:relative}.cf.rota,.mz.rota{opacity:0}
+.cuatro .naipe{background:#fffaf0;border-radius:5px}
+.cuatro .placa i{position:absolute;left:50%;top:-12px;transform:translateX(-50%);box-shadow:0 1px 3px rgba(0,0,0,.5)}.cuatro .placa em{z-index:1}
+.cuatro .lado .placa{max-width:calc(100% + 10px)}
+/* Nombres del marcador enteros en pantallas chicas */
+.celu .side b{gap:6px}.celu .side b>span{max-width:none;flex:0 1 auto;min-width:0}.celu header{gap:4px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+@media (max-width:400px){.celu .side b>span{font-size:16px}.celu .tools .ico{width:38px}.celu .side b i{font-size:26px}}
+@media (max-width:380px){.celu .mini0{display:none}}
+/* Celular acostado, de a cuatro */
+.apaisado.cuatro #deck.d0{right:0!important;left:auto!important;top:calc(100% - var(--cw)*.1)!important}.apaisado.cuatro #deck #rol{display:none}
+#hand button{padding:0;background:none}#hand button:has(.rota){background:#fffaf0}#hand button>.chapa{visibility:hidden}#hand button:has(.rota)>.chapa{visibility:inherit}
+.apaisado.cuatro #deck.d0{top:calc(100% - var(--cw)*.42)!important}
+.cuatro:not(.pc) #emo0{left:0;bottom:auto;top:-46px;font-size:54px}
+/* Mientras se canta, los botones esperan */
+#ctl.escucha :is(#acts,#resp) button[data-a]{pointer-events:none;opacity:.45}#hand.escucha button{cursor:default}#ctl.escucha #reloj i{visibility:hidden}#ctl.escucha #seg{visibility:hidden}
+/* Reacciones sobre la cara, para que no pisen lo que se dice */
+.cuatro:not(.pc) .emo{font-size:44px}.cuatro:not(.pc) #emo1{left:50%;top:-8px;translate:-50% 0}.cuatro .lado .emo{left:50%;top:-12px;translate:-50% 0}
+.celu:not(.cuatro) #emo1{left:4px;top:0;font-size:56px}
+.celu #gain span,.apaisado #gain span{max-width:250px;text-align:center;line-height:1.15;font-size:20px}
+body.cuatro #mesa #deck:not(.rival){transform:none}
+.apaisado.cuatro #deck.d0{top:calc(100% + var(--cw)*.12)!important}.apaisado.cuatro #deck:is(.d2,.d3){top:calc(var(--cw)*2.12)}
+.pc header :is(.nom0,.nom1){font-size:inherit!important}
+.celu.cuatro #emo1{font-size:36px;top:-15px}
+.cuatro:not(.pc) .lado .say{max-width:calc(var(--mitad,50vw) - var(--cw)*1.22 - 18px)}.cuatro:not(.pc) .lado .say span{font-size:19px;padding:5px 10px 6px;text-align:center;line-height:1.05}.apaisado.cuatro{--mitad:28vw}
+.celu:not(.cuatro) .mini0{width:28px;height:28px}.celu:not(.cuatro) .side b{gap:4px}.celu:not(.cuatro) .side b i{font-size:24px}
+
+/* ---------- Mazo solo, perros y una sola respuesta ---------- */
+#resp.una{grid-template-columns:1fr}#resp.una .no{display:none}
+#acts .perr:enabled{background:linear-gradient(#5b3520,#3a2012)!important;color:#ffe9b8!important;box-shadow:inset 0 0 0 1.5px rgba(242,194,48,.7),0 2px 4px rgba(0,0,0,.35)!important;font:italic 800 20px/1 Asap!important}
+.fuera :is(#pj1,.pjl){filter:grayscale(1) brightness(.55);transition:filter .3s}
+
+#florB.perros>b{font-size:30px;max-width:11em}#florB.perros>i{font-size:74px}
+.podio li b i{font:normal 1em/1 Asap}
+/* ---------- Top ---------- */
+.cab{align-self:stretch;display:flex;justify-content:space-between;align-items:center;margin:0!important}.pild{display:flex;align-items:center;gap:7px;min-height:48px;background:rgba(12,8,5,.72);border-radius:26px;padding:4px 18px 4px 14px;box-shadow:inset 0 0 0 1.5px rgba(242,194,48,.45)}.pild span{font-size:22px;line-height:1}
+#top{height:min(100dvh,780px);width:min(480px,100%)}#top .row{margin-top:14px}
+#tChips{display:flex;gap:7px;overflow-x:auto;margin:6px -20px 0;padding:4px 20px 8px;scrollbar-width:none;overscroll-behavior-x:contain}#tChips::-webkit-scrollbar{display:none}#tChips button{flex:none;min-height:42px;border-radius:21px;padding:0 15px;font-weight:700;background:var(--deep);white-space:nowrap}#tChips [aria-pressed=true]{background:linear-gradient(#ffd95e,#e3a51f);color:#2a2000}
+#tQue{min-height:2.5em}
+.tpod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;margin:4px -20px 0;padding:14px 20px 0;background:linear-gradient(rgba(12,8,5,.25),rgba(12,8,5,.55)),var(--bar) 50% 22%/200%;overflow:hidden}
+.tpod>div{display:grid;justify-items:center;min-width:0}.tpod .tc{height:92px;display:block}.tpod .pu1 .tc{height:118px}.tpod .cara{filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
+.tpod b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;line-height:1.3;text-shadow:0 1px 3px #000}.tpod .soy b{color:var(--oro)}
+.esc{position:relative;width:100%;display:grid;align-content:start;justify-items:center;padding:9px 4px 30px;transform-origin:50% 100%;border-radius:8px 8px 0 0;background:linear-gradient(#a8703f,#6b4122);box-shadow:inset 0 3px 0 rgba(255,225,170,.5),inset 0 0 0 1px rgba(0,0,0,.3);color:#fff5dd}
+.pu1 .esc{padding-bottom:62px;background:linear-gradient(#e9b93a,#9a6a14);color:#2a1c00}.pu2 .esc{padding-bottom:44px;background:linear-gradient(#c9c6bd,#7d796f);color:#221f18}
+.esc strong{font:italic 800 28px/1 Asap}.esc small{font-size:14px;line-height:1.1;min-height:1.1em}.esc i{position:absolute;bottom:6px;font:italic 800 20px/1 Asap;opacity:.7}.pu1 .esc i{font-size:34px;bottom:10px}.libre{opacity:.5}
+.tlis{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:5px}.tlis li{display:grid;grid-template-columns:26px 42px 1fr auto;align-items:center;gap:10px;background:rgba(0,0,0,.2);border-radius:10px;padding:5px 14px 5px 8px}.tlis li>i{font:italic 800 19px/1 Asap;color:var(--dim);text-align:center}.tlis .tc{width:42px;height:42px;border-radius:50%;overflow:hidden;background:var(--deep)}.tlis .cara{height:52px;margin:-1px 0 0 -2px}.tlis div{min-width:0}.tlis b{display:block;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tlis small{color:var(--dim);font-size:14px}.tlis strong{font:italic 800 25px/1 Asap;color:var(--oro)}.tlis .soy{box-shadow:inset 0 0 0 2px var(--oro)}
+.nadie{text-align:center;color:var(--dim);padding:26px 0}
+/* ---------- Vitrina y rango ---------- */
+.rango{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;margin-top:12px}.rango b{font:italic 800 21px/1.1 Asap;color:var(--oro)}.rango span{color:var(--dim);font-size:15px;text-align:right}.rango .barra{background:linear-gradient(90deg,var(--oro) var(--g),var(--deep) 0)}
+.vit{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:7px}.vit button{position:relative;aspect-ratio:1;border-radius:12px;background:rgba(0,0,0,.2);display:grid;place-items:center}.vit i{font:normal 27px/1 Asap;filter:grayscale(1) brightness(.35);opacity:.6}.vit .si{background:radial-gradient(circle at 50% 30%,#8a5a35,#4a2c17);box-shadow:inset 0 0 0 1.5px rgba(242,194,48,.75)}.vit .si i{filter:none;opacity:1}.vit em{position:absolute;right:-4px;top:-5px;min-width:21px;height:21px;border-radius:11px;background:var(--oro);color:#2a2000;font:700 14px/21px Asap;padding:0 5px;text-align:center}.vit .ve{outline:3px solid var(--ink)}.vitd{min-height:2.7em;color:var(--dim)}.vitd b{color:var(--ink)}
+@media (max-width:400px){.pild{padding:4px 14px 4px 10px}}
+#florB.perros{background:radial-gradient(ellipse 62% 46% at 50% 50%,rgba(20,10,4,.93) 45%,rgba(20,10,4,.75) 68%,transparent)}
+#hand .suelta{align-self:flex-start;height:auto}
+.cuatro #rol{position:relative;z-index:2;margin-top:7px;text-shadow:0 1px 3px rgba(0,0,0,.9)}.cuatro #rol small{color:#f0e3c4}
+.fuera .placa span::after{content:none}.fuera .placa::before{content:"al mazo";position:absolute;left:50%;top:-12px;transform:translateX(-50%);font:700 13px/1 Asap;background:#cfc7b6;color:#2a2000;border-radius:4px;padding:2px 5px;white-space:nowrap;z-index:1;box-shadow:0 1px 3px rgba(0,0,0,.5)}.cuatro .fuera .placa i{display:none}

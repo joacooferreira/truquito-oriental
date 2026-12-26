@@ -19,7 +19,7 @@
 <body data-mesa="verde">
 
 <main id="home" class="screen" hidden>
-  <button id="bPerfil"><span id="pfC"></span><span><b id="pfN"></b><small id="pfS"></small></span></button>
+  <div class="cab"><button class="bTop pild"><span>🏆</span><b>El Top</b></button><button id="bPerfil"><span id="pfC"></span><span><b id="pfN"></b><small id="pfS"></small></span></button></div>
   <h1><img class="logo" src="logo.webp" alt="Truquito Oriental" width="943" height="635"></h1>
   <button class="big" id="volver" hidden>Volver a la partida</button>
   <h2 class="q">¿Qué jugamos?</h2>
@@ -65,7 +65,7 @@
   <div id="pano" aria-hidden="true"></div>
   <section id="table" aria-label="Mesa">
     <div class="lado izq"><div id="pj3" class="pjl" data-pj="3"></div><div id="oc3" class="ocl"></div><b class="placa" id="pl3"><em hidden>🌸</em><span class="pn3"></span><i hidden>mano</i></b><div class="say" id="say3" aria-live="polite"></div><div class="emo" id="emo3"></div></div>
-    <div id="tricks"></div>
+    <div id="tricks"></div><div id="dejadas" aria-hidden="true"></div>
     <div class="lado der"><div id="pj2" class="pjl" data-pj="2"></div><div id="oc2" class="ocl"></div><b class="placa" id="pl2"><em hidden>🌸</em><span class="pn2"></span><i hidden>mano</i></b><div class="say" id="say2" aria-live="polite"></div><div class="emo" id="emo2"></div></div>
     <div id="deck"><div class="dk"><img id="muestra" class="cf" alt=""><span id="mch"></span><img class="mz" alt="Mazo"></div><span id="rol"></span></div>
     <p id="sinRed" hidden>Te quedaste sin conexión. Cuando vuelva, seguís donde estabas.</p>
@@ -91,7 +91,7 @@
     <h2></h2><p id="finP"></p><p id="finH" hidden></p>
     <div class="podio"><div id="pd0"><div class="fp" data-pj="0"></div><b class="pn0"></b><ul id="pr0"></ul></div><div id="pd1"><div class="fp" data-pj="1"></div><b class="pn1"></b><ul id="pr1"></ul></div><div id="pd2"><div class="fp" data-pj="2"></div><b class="pn2"></b><ul id="pr2"></ul></div><div id="pd3"><div class="fp" data-pj="3"></div><b class="pn3"></b><ul id="pr3"></ul></div></div>
     <section id="mentira"><h3>La mejor mentira</h3><div id="rp"><div class="rpj"></div><div class="rcs"></div><div class="rsay"></div></div><p id="rpT"></p><button class="big quiet" id="rpB">Ver de nuevo</button></section>
-    <button class="big" id="revancha">Revancha</button><button class="big quiet" id="aSala">Volver a la sala</button><button class="big quiet" id="cerrarFin">Ver la mesa</button>
+    <button class="big" id="revancha">Revancha</button><button class="big quiet" id="aSala">Volver a la sala</button><button class="big quiet" id="topFin">Ver el Top</button><button class="big quiet" id="cerrarFin">Ver la mesa</button>
   </div></div>
 </main>
 
@@ -122,7 +122,7 @@
     <label class="row"><span>Animaciones</span><input type="checkbox" class="sw" data-s="anim"></label>
     <label class="row"><span>Ver reacciones del rival</span><input type="checkbox" class="sw" data-s="reacciones"></label>
   </section>
-  <button class="big quiet bHist">Mi perfil</button>
+  <button class="big quiet bHist">Mi perfil</button><button class="big quiet bTop">El Top</button>
   <button class="big quiet bInst" hidden>Instalar como app</button>
   <p class="hint">Cartas: Naipes libres, de Basquetteur (Wikimedia Commons), <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>, convertidas a WebP y con el dorso en otros colores. Instrumentos: FluidR3 GM, <a href="https://creativecommons.org/licenses/by/3.0/us/" target="_blank" rel="noopener">CC BY 3.0</a>. Personajes, fondo y logo: ilustraciones hechas con Gemini para este juego.</p>
 </dialog>
@@ -142,30 +142,37 @@
   <p>Para revirar, respondé con otro envido en vez de decir quiero.</p>
   <h3>Flor</h3>
   <p>Tres cartas del mismo palo, dos piezas, o una pieza y dos cartas del mismo palo. Vale 3 y anula el envido. Se canta sola cuando te toca. Si empatan, gana el mano.</p>
-  <table><tr><th>Si los dos tienen</th><th>Quiero</th><th>Me achico</th></tr><tr><td>Flor</td><td>3, y se comparan</td><td>3, sin mostrar la tuya</td></tr><tr><td>Con flor envido</td><td>5</td><td>3</td></tr><tr><td>Contraflor</td><td>6</td><td>3, o 5 después de con flor envido</td></tr><tr><td>Contraflor al resto</td><td>La partida</td><td>Lo que ya estaba en juego</td></tr></table>
+  <p>Si el otro equipo también tiene, el segundo dice <b>la mía es flor</b> y no hace falta decir nada más: se sigue jugando y las flores se cuentan al final de la mano. Se la lleva la más alta. Si no te alcanza con eso, la subís:</p>
+  <table><tr><th></th><th>Quiero</th><th>Me achico</th></tr><tr><td>La mía es flor</td><td colspan="2">3 por cada flor del equipo que gana, al final de la mano</td></tr><tr><td>Con flor envido</td><td>5</td><td>3</td></tr><tr><td>Contraflor</td><td>6</td><td>3, o 5 después de con flor envido</td></tr><tr><td>Contraflor al resto</td><td>La partida</td><td>Lo que ya estaba en juego</td></tr></table>
   <h3>Truco</h3>
   <table><tr><th></th><th>Quiero</th><th>No quiero</th></tr><tr><td>Truco</td><td>2</td><td>1</td></tr><tr><td>Retruco</td><td>3</td><td>2</td></tr><tr><td>Vale cuatro</td><td>4</td><td>3</td></tr></table>
   <p>Sin truco, la mano vale 1. Solo puede subir quien dijo quiero. Si te cantan truco y todavía no jugaste carta, podés contestar con envido: el envido está primero.</p>
+  <h3>Echar los perros</h3>
+  <p>Es jugarse a ciegas. Cuando termina una mano, y antes de que se reparta la otra, podés cantar todo junto: <b>contraflor al resto, falta envido y truco</b>. Se reparte y tu equipo no ve sus cartas hasta que le contesten. Tu rival sí mira las suyas, y contesta dos veces:</p>
+  <table><tr><th>Primero</th><th>Quiero</th><th>No quiero</th></tr><tr><td><b>En ley</b>: tiene flor</td><td>Si vos también tenés, gana la partida la flor más alta</td><td>Si vos también tenés, 3 por cada flor tuya</td></tr><tr><td><b>A punto</b>: no tiene flor</td><td>Falta envido</td><td>1 para vos</td></tr></table>
+  <p>Si hay flor de un solo lado, ese lado se lleva 3 por cada una, se haya querido o no. Después contesta <b>el truco</b>: quiero, no quiero o retruco. Recién ahí ves tus cartas y se juega la mano. Los puede echar cualquiera, y si quieren los dos equipos, va el que está perdiendo. Conviene cuando venís muy atrás y ya no hay mucho que perder.</p>
   <h3>De a cuatro</h3>
-  <p>Juegan en pareja con quien tenés enfrente. La baza es del equipo que tiró la carta más alta y sale quien la tiró. Si empatan dos rivales, es parda y sale el que está más cerca del mano. Los puntos del envido son los del mejor de cada pareja. Si uno canta, contesta cualquiera de los dos rivales. Cada flor vale 3, así que dos flores en la misma pareja son 6. Irse al mazo vale por los dos.</p>
+  <p>Juegan en pareja con quien tenés enfrente. La baza es del equipo que tiró la carta más alta y sale quien la tiró. Si empatan dos rivales, es parda y sale el que está más cerca del mano. Los tantos los empieza a decir el mano y después habla solo quien puede superar lo que dijo el otro equipo; si no puede, son buenas. Se descubre únicamente quien ganó. Si uno canta, contesta cualquiera de los dos rivales. Cada flor vale 3, así que dos flores en la misma pareja son 6. Si se juegan con con flor envido o contraflor, el equipo que gana se lleva lo que se jugó.</p>
+  <p><b>Irse al mazo:</b> si se va el pie, que es el último en jugar de su equipo, se van los dos y se pierde la mano. Si se va el otro, se va solo él: sus cartas no cuentan más y el compañero sigue solo contra los dos.</p>
   <p>Ves las cartas de tu compañero, y tus rivales también ven las suyas. Con los botones le hablás, y se escucha en toda la mesa: <b>Vení</b>, que tire una baja; <b>Tocá</b>, que cante envido; <b>Jugá</b>, que tire la mejor; <b>Gritá</b>, que cante truco. Si es un bot, hace caso, salvo que sea un disparate.</p>
   <h3>Tiempo</h3>
   <p>Hay 30 segundos para jugar o contestar, salvo que quien creó la sala elija otro tiempo. Si se vencen, es una advertencia. Con la tercera en la misma partida, gana el otro. Si alguien se desconecta, el reloj se pausa y no hay advertencia.</p>
   <h3>Dudas</h3>
+  <details><summary>¿Qué es una viveza?</summary><p>Hacer que se achique alguien que tenía más que vos. Se cuentan solas y tienen su tabla en el Top.</p></details>
   <details><summary>¿Los bots ven mis cartas?</summary><p>No. Deciden con lo mismo que vería una persona en su lugar: sus cartas, la mesa y lo que se cantó. Mienten, dudan y se fijan si cantás seguido.</p></details>
   <details><summary>¿La dificultad cambia las cartas?</summary><p>No. Se mezcla y se reparte igual en todos los niveles. Cambia cuánto piensan, cuánto mienten y cuánto se equivocan.</p></details>
   <details><summary>¿Se puede mirar una partida?</summary><p>Sí, con el mismo link. Si la mesa está llena entrás a mirar, y si no, tocá “Prefiero mirar”. No se ven las cartas en mano de nadie.</p></details>
   <details><summary>¿Se puede mentir con los puntos?</summary><p>No. El juego calcula el envido y la flor de cada uno y los canta solo. “Tus puntos” te muestra los tuyos, y tu rival no se entera.</p></details>
-  <details><summary>¿Puedo no cantar la flor?</summary><p>No, se canta sola. Si los dos tienen, el segundo dice “la mía también es flor” y se comparan, o se achica con “con flor me achico”, o la sube con con flor envido, contraflor o contraflor al resto.</p></details>
+  <details><summary>¿Puedo no cantar la flor?</summary><p>No, se canta sola. Si los dos tienen, tocá “La mía es flor” y se cuentan al final de la mano, o subila con con flor envido, contraflor o contraflor al resto. “Con flor me achico” es para cuando te la subieron y no querés.</p></details>
   <details><summary>¿Hasta cuándo puedo cantar envido?</summary><p>Hasta jugar tu primera carta, y siempre que nadie haya querido un truco. No importa si tu rival ya jugó la suya.</p></details>
   <details><summary>¿Cuánto vale la falta envido?</summary><p>Lo que le falta para ganar al que va primero. A 40, si el que va primero tiene 25, vale 15.</p></details>
   <details><summary>¿Quién puede cantar retruco?</summary><p>Quien quiso el truco: al contestar o más adelante, en su turno. Después, vale cuatro le toca al otro.</p></details>
-  <details><summary>¿Qué pasa si me voy al mazo?</summary><p>Tu rival se lleva lo que valía la mano. Si te habían cantado envido y no contestaste, cobra también el no querido.</p></details>
+  <details><summary>¿Qué pasa si me voy al mazo?</summary><p>Tu rival se lleva lo que valía la mano. Si te habían cantado envido y no contestaste, cobra también el no querido. De a cuatro, si no sos el pie te vas solo y tu compañero sigue.</p></details>
   <details><summary>¿Quién sale después de una parda?</summary><p>El mano.</p></details>
   <details><summary>¿Por qué veo las cartas de mi rival al final?</summary><p>Porque ganó el envido o la flor, y los tantos se muestran.</p></details>
   <details><summary>¿Y si se me corta internet o cierro la página?</summary><p>La partida queda guardada. Abrí el mismo link, en el mismo navegador, y seguís donde estabas.</p></details>
 </dialog>
-<dialog id="cuenta"><h2>Creá tu jugador</h2><p class="hint">Queda guardado acá, con tu historial y tus estadísticas. Después podés cambiar el nombre sin perder nada.</p>
+<dialog id="cuenta"><h2>Creá tu jugador</h2><p class="hint">Queda guardado acá, con tu historial y tus estadísticas. Después podés cambiar el nombre sin perder nada. Tu nombre y tus totales aparecen en el Top, que ven los demás jugadores; se puede apagar ahí mismo.</p>
   <form id="fCuenta"><input id="cNom" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="Tu nombre" placeholder="Tu nombre"><div class="pjs"></div><button class="big">Listo</button></form>
   <button class="big quiet" id="cTengo">Ya tengo uno en otro celular</button></dialog>
 <dialog id="historial"><div class="hd"><h2>Mi perfil</h2><button class="ico" data-close="historial" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -174,6 +181,11 @@
   <p class="hint">En el otro celular o en la compu, abrí Mi perfil y poné este código: te llevás el nombre, el personaje y todas las estadísticas. Hace falta también entre Safari y el ícono de inicio, que guardan cosas separadas. No lo compartas, porque quien lo tenga puede cambiar tu historial.</p>
   <output id="hClave"></output><button class="big quiet" id="hCopiar">Copiar el código</button>
   <form id="hForm"><input id="hOtro" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Código de otro celular" placeholder="Código de otro celular"><button>Unir</button></form>
+</dialog>
+<dialog id="top"><div class="hd"><h2>El Top</h2><button class="ico" data-close="top" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="tChips"></div><p class="hint" id="tQue"></p><div id="tCuerpo"></div>
+  <label class="row"><span>Aparecer en el Top</span><input type="checkbox" class="sw" id="tVer"></label>
+  <p class="hint">Los demás ven tu nombre, tu personaje y tus totales. Contra quién jugaste no se muestra. Las partidas se suman solas cuando terminan.</p>
 </dialog>
 <div id="toast" role="status"></div>
 <script type="module" src="app.js"></script>
