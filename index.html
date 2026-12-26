@@ -40,6 +40,8 @@
     <fieldset class="eleg"><legend>Tu personaje</legend><div class="pjs"></div></fieldset>
     <div class="par eleg"><fieldset><legend>Tu mazo</legend><div class="mazos"></div></fieldset>
     <fieldset><legend>Tu mesa</legend><div class="colores"></div></fieldset></div>
+    <fieldset class="eleg"><legend>Dónde jugás</legend><div class="lugares"></div></fieldset>
+    <fieldset class="eleg"><legend>Bordado del paño</legend><div class="bordados"></div></fieldset>
     <div id="opcHost"><fieldset><legend>A cuántos puntos</legend><div class="seg"><label><input type="radio" name="pts" value="20"><span>20</span></label><label><input type="radio" name="pts" value="30"><span>30</span></label><label><input type="radio" name="pts" value="40"><span>40</span></label></div></fieldset>
     <fieldset><legend>Tiempo por jugada</legend><div class="seg"><label><input type="radio" name="time" value="15"><span>15 s</span></label><label><input type="radio" name="time" value="30"><span>30 s</span></label><label><input type="radio" name="time" value="60"><span>60 s</span></label><label><input type="radio" name="time" value="0"><span>Libre</span></label></div></fieldset>
     <label class="row"><span>Jugar con flor</span><input type="checkbox" class="sw" id="flor1"></label></div>
@@ -62,7 +64,7 @@
     <div class="side r" id="s1"><b><em class="fl" id="fl1" hidden title="Cantó flor">🌸</em><i id="n1">0</i><span class="nom1">Rival</span></b><div class="fos" id="f1"></div></div>
   </header>
   <section id="opp" aria-label="Rival"><div id="pj1" data-pj="1"></div><div id="oc1"></div><b class="placa" id="pl1"><em hidden>🌸</em><span class="pn1"></span><i hidden>mano</i></b><div id="oppOff" hidden><p id="offT"></p><button id="offB" class="big quiet" hidden>Que siga un bot en su lugar</button></div><div class="say" id="say1" aria-live="polite"></div><div class="emo" id="emo1"></div></section>
-  <div id="pano" aria-hidden="true"></div>
+  <div id="pano" aria-hidden="true"></div><div id="bord" aria-hidden="true"></div>
   <section id="table" aria-label="Mesa">
     <div class="lado izq"><div id="pj3" class="pjl" data-pj="3"></div><div id="oc3" class="ocl"></div><b class="placa" id="pl3"><em hidden>🌸</em><span class="pn3"></span><i hidden>mano</i></b><div class="say" id="say3" aria-live="polite"></div><div class="emo" id="emo3"></div></div>
     <div id="tricks"></div><div id="dejadas" aria-hidden="true"></div>
@@ -108,6 +110,8 @@
   <section><h3>Tu personaje</h3><label class="row"><span>Nombre</span><input id="nombre2" maxlength="14" autocomplete="off" aria-label="Tu nombre" placeholder="Tu nombre"></label><div class="pjs"></div></section>
   <section><h3>Tu mazo</h3><div class="mazos"></div></section>
   <section><h3>Mesa</h3><div class="colores"></div></section>
+  <section><h3>Bordado del paño</h3><div class="bordados"></div></section>
+  <section><h3>Dónde jugás</h3><div class="lugares"></div></section>
   <section><h3>Sonido</h3>
     <label class="row"><span>Música</span><input type="checkbox" class="sw" data-s="musica"></label>
     <label class="row"><span>Volumen de la música</span><input type="range" min="0" max="100" data-s="volumen"></label>
