@@ -657,3 +657,5 @@ body:not(.pc) .pie-sala{background:linear-gradient(rgba(13,9,7,0),#0d0907 30px)!
 dialog,.pc dialog{padding-top:0}dialog>.hd{position:sticky;top:0;z-index:6;margin:0 -20px;padding:10px 20px 6px;background:var(--felt)}.pc dialog>.hd{margin:0 -28px;padding:16px 28px 6px}#irse,#invitacion{padding-top:18px!important}.hd>h2{margin-right:auto}#mVolver{margin:0 4px 0 -12px}#mVolver[hidden],#irMenu[hidden],#avisoM[hidden]{display:none}
 #irse{text-align:center}#cabSala{margin-bottom:-6px!important}.pc #cabSala{position:absolute;left:28px;top:20px;width:auto;z-index:3}.pc .sala .cab.atras h2{font-size:28px}
 #cabSala .ico,#jugar .cab .ico{background:rgba(12,8,5,.72)}#mesa :is(#pj1,#pl1,.pjl,.lado .placa,#s1 b){cursor:pointer}
+.niveles .lz{color:var(--oro);opacity:1;font-weight:700}.niveles input:checked+span .lz{color:#8a5a00}
+dialog:focus,dialog:focus-visible{outline:none}
