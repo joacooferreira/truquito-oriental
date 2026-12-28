@@ -2,7 +2,7 @@
 <html lang="es-UY">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://truquito-mesa.joaquinferreira07.workers.dev wss://truquito-mesa.joaquinferreira07.workers.dev wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex">
@@ -15,7 +15,7 @@
 <link rel="icon" href="icono.png">
 <link rel="apple-touch-icon" href="icono.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=611ca734">
+<link rel="stylesheet" href="style.css?v=34a3f800">
 <title>Truquito Oriental</title>
 </head>
 <body data-mesa="verde">
@@ -177,8 +177,8 @@
   <p>Nunca vale menos que los envidos que ya se habían querido. En otras mesas, en malas se juega la partida entera: quien arma la sala lo elige.</p>
   <h3>Flor</h3>
   <p>Tres cartas del mismo palo, dos piezas, o una pieza y dos cartas del mismo palo. Vale 3 y anula el envido. Se canta sola cuando te toca. Si empatan, gana el mano.</p>
-  <p>Si el otro equipo también tiene, el segundo dice <b>la mía es flor</b> y no hace falta decir nada más: se sigue jugando y las flores se cuentan al final de la mano. Se la lleva la más alta. Si no te alcanza con eso, la subís:</p>
-  <table><tr><th></th><th>Quiero</th><th>Me achico</th></tr><tr><td>La mía es flor</td><td colspan="2">3 por cada flor del equipo que gana, al final de la mano</td></tr><tr><td>Con flor envido</td><td>5</td><td>3</td></tr><tr><td>Contraflor</td><td>6</td><td>3, o 5 después de con flor envido</td></tr><tr><td>Contraflor al resto</td><td>La partida</td><td>Lo que ya estaba en juego</td></tr></table>
+  <p>Si el otro equipo también tiene, el segundo dice <b>la mía es flor</b> o la sube. Si dice la mía es flor, la palabra vuelve al primero, que también puede aceptar o subirla. Solo cuando lo dijeron los dos se sigue jugando, y las flores se cuentan al final de la mano. Se la lleva la más alta. Si te la suben y no querés, te achicás. Para subirla:</p>
+  <table><tr><th></th><th>Quiero</th><th>Me achico</th></tr><tr><td>La mía es flor, los dos</td><td colspan="2">3 por cada flor del equipo que gana, al final de la mano</td></tr><tr><td>Con flor envido</td><td>5</td><td>3</td></tr><tr><td>Contraflor</td><td>6</td><td>3, o 5 después de con flor envido</td></tr><tr><td>Contraflor al resto</td><td>La partida</td><td>Lo que ya estaba en juego</td></tr></table>
   <h3>Truco</h3>
   <table><tr><th></th><th>Quiero</th><th>No quiero</th></tr><tr><td>Truco</td><td>2</td><td>1</td></tr><tr><td>Retruco</td><td>3</td><td>2</td></tr><tr><td>Vale cuatro</td><td>4</td><td>3</td></tr></table>
   <p>Sin truco, la mano vale 1. Solo puede subir quien dijo quiero. Si te cantan truco y todavía no jugaste carta, podés contestar con envido: el envido está primero.</p>
@@ -202,11 +202,11 @@
   <details><summary>¿La dificultad cambia las cartas?</summary><p>No. Se mezcla y se reparte igual en todos los niveles. Cambia cuánto piensan, cuánto mienten y cuánto se equivocan.</p></details>
   <details><summary>¿Se puede mirar una partida?</summary><p>Sí, con el mismo link. Si la mesa está llena entrás a mirar, y si no, tocá “Prefiero mirar”. No se ven las cartas en mano de nadie.</p></details>
   <details><summary>¿Se puede mentir con los puntos?</summary><p>No. El juego calcula el envido y la flor de cada uno y los canta solo. “Tus puntos” te muestra los tuyos, y tu rival no se entera.</p></details>
-  <details><summary>¿Puedo no cantar la flor?</summary><p>No, se canta sola. Si los dos tienen, tocá “La mía es flor” y se cuentan al final de la mano, o subila con con flor envido, contraflor o contraflor al resto. “Con flor me achico” es para cuando te la subieron y no querés.</p></details>
+  <details><summary>¿Puedo no cantar la flor?</summary><p>No, se canta sola. Si los dos tienen, tocá “La mía es flor” para dejarla ahí. Si el otro también lo dice, se cuentan al final de la mano; si no, te la puede subir. También podés subirla vos con con flor envido, contraflor o contraflor al resto. “Con flor me achico” es para cuando te la subieron y no querés.</p></details>
   <details><summary>¿Hasta cuándo puedo cantar envido?</summary><p>Hasta jugar tu primera carta, y siempre que nadie haya querido un truco. No importa si tu rival ya jugó la suya.</p></details>
   <details><summary>¿Cuánto vale la falta envido?</summary><p>Si el que va adelante está en malas, lo que le falta para entrar en buenas: a 40, con 0 a 0 vale 20. Si ya está en buenas, lo que le falta para ganar: con 25, vale 15. En la sala se puede cambiar para que siempre sea la partida entera.</p></details>
   <details><summary>¿Quién puede cantar retruco?</summary><p>Quien quiso el truco: al contestar o más adelante, en su turno. Después, vale cuatro le toca al otro.</p></details>
-  <details><summary>¿Qué pasa si me voy al mazo?</summary><p>Tu rival se lleva lo que valía la mano. Si te habían cantado envido y no contestaste, cobra también el no querido. De a cuatro, si no sos el pie te vas solo y tu compañero sigue.</p></details>
+  <details><summary>¿Qué pasa si me voy al mazo?</summary><p>Tu rival se lleva lo que valía la mano. Si te vas de entrada, antes de que nadie tire una carta ni cante, son 2: uno por el envido y uno por el truco que no quisiste jugar. Si te habían cantado envido y no contestaste, cobra también el no querido. De a cuatro, si no sos el pie te vas solo y tu compañero sigue.</p></details>
   <details><summary>¿Quién sale después de una parda?</summary><p>El mano.</p></details>
   <details><summary>¿Por qué veo las cartas de mi rival al final?</summary><p>Porque ganó el envido o la flor, y los tantos se muestran.</p></details>
   <details><summary>¿Y si se me corta internet o cierro la página?</summary><p>La partida queda guardada. Abrí el mismo link, en el mismo navegador, y seguís donde estabas.</p></details>
@@ -227,6 +227,6 @@
 </dialog>
 <dialog id="logros"><div class="hd"><h2>Rangos e insignias</h2><button class="ico" data-close="logros" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gCuerpo"></div></dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="app.js?v=611ca734"></script>
+<script type="module" src="app.js?v=34a3f800"></script>
 </body>
 </html>
