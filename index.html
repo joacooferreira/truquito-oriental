@@ -15,7 +15,7 @@
 <link rel="icon" href="icono.png">
 <link rel="apple-touch-icon" href="icono.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=34a3f800">
+<link rel="stylesheet" href="style.css?v=f02998ed">
 <title>Truquito Oriental</title>
 </head>
 <body data-mesa="verde">
@@ -211,7 +211,7 @@
   <details><summary>¿Por qué veo las cartas de mi rival al final?</summary><p>Porque ganó el envido o la flor, y los tantos se muestran.</p></details>
   <details><summary>¿Y si se me corta internet o cierro la página?</summary><p>La partida queda guardada. Abrí el mismo link, en el mismo navegador, y seguís donde estabas.</p></details>
 </dialog>
-<dialog id="cuenta"><h2>Creá tu jugador</h2><p class="hint">Queda guardado acá, con tu historial y tus estadísticas. Después podés cambiar el nombre sin perder nada. Tu nombre y tus totales aparecen en el Top, que ven los demás jugadores.</p>
+<dialog id="cuenta"><h2>Creá tu jugador</h2><p class="hint">Queda guardado acá, con tu historial y tus estadísticas. Después podés cambiar el nombre sin perder nada. Tu nombre, tus totales y tus insignias los ven los demás jugadores en el Top.</p>
   <form id="fCuenta"><input id="cNom" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="Tu nombre" placeholder="Tu nombre"><div class="pjs"></div><button class="big">Listo</button></form>
   <button class="big quiet" id="cTengo">Ya tengo uno en otro celular</button></dialog>
 <dialog id="historial"><div class="hd"><h2>Mi perfil</h2><button class="ico" data-close="historial" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -223,10 +223,13 @@
 </dialog>
 <dialog id="top"><div class="hd"><h2>El Top</h2><button class="ico" data-close="top" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="tChips"></div><p class="hint" id="tQue"></p><button class="big quiet bLogros" type="button">Rangos e insignias</button><div id="tCuerpo"></div>
-  <p class="hint">Los demás ven tu nombre, tu personaje y tus totales. Contra quién jugaste no se muestra. Las partidas se suman solas cuando terminan.</p>
+  <p class="hint">Tocá a alguien para ver su perfil. De vos, los demás ven tu nombre, tu personaje, tus totales y tus insignias. Contra quién jugaste no se muestra. Las partidas se suman solas cuando terminan.</p>
 </dialog>
+<dialog id="ficha"><div class="hd"><h2 id="fT">Perfil</h2><button class="ico" data-close="ficha" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="fCuerpo"></div></dialog>
 <dialog id="logros"><div class="hd"><h2>Rangos e insignias</h2><button class="ico" data-close="logros" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gCuerpo"></div></dialog>
 <div id="toast" role="status"></div>
-<script type="module" src="app.js?v=34a3f800"></script>
+<noscript><p style="position:fixed;inset:0;z-index:99999;margin:0;background:#120b07;color:#fff5dd;padding:60px 24px;text-align:center;font:18px/1.5 sans-serif">El juego necesita JavaScript. Activalo en los ajustes del navegador y volvé a abrir el link.</p></noscript>
+<script src="viejo.js"></script>
+<script type="module" src="app.js?v=f02998ed"></script>
 </body>
 </html>
