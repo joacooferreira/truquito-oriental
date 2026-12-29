@@ -15,7 +15,7 @@
 <link rel="icon" href="icono.png">
 <link rel="apple-touch-icon" href="icono.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=257443d3">
+<link rel="stylesheet" href="style.css?v=1ed2cc59">
 <title>Truquito Oriental</title>
 </head>
 <body data-mesa="verde">
@@ -27,8 +27,8 @@
     <button class="cartel verde" id="volver" hidden><span>Volver a la partida</span></button>
     <button class="cartel oro grande" id="mJugar"><i class="im i0"></i><span>Jugar</span></button>
     <button class="cartel verde grande" id="mTuto"><i class="im i1"></i><span>Aprender a jugar<small id="mTutoS"></small></span></button>
-    <button class="cartel verde" id="mAmigos"><i id="mAmC" aria-hidden="true"></i><span>Amigos<small id="mAmS"></small></span></button>
-    <button class="cartel verde" id="mBares"><i id="mBaC" aria-hidden="true"></i><span>Bares<small id="mBaS"></small></span></button>
+    <button class="cartel verde" id="mAmigos"><i id="mAmC" aria-hidden="true"></i><span>Amigos<small id="mAmS"></small></span><b class="nov" role="img" aria-label="Tenés algo nuevo" hidden>!</b></button>
+    <button class="cartel verde" id="mBares"><i id="mBaC" aria-hidden="true"></i><span>Bares<small id="mBaS"></small></span><b class="nov" role="img" aria-label="Tenés algo nuevo" hidden>!</b></button>
     <button class="cartel bordo bTop"><i class="im i2"></i><span>El Top</span></button>
     <button class="cartel bordo bHist"><i class="im i3"></i><span>Mi perfil</span></button>
     <button class="cartel bordo bAyuda"><i class="im i5"></i><span>Reglas</span></button>
@@ -224,6 +224,7 @@
   <p class="hint">También podés tocar a alguien en el Top o en la mesa y agregarlo desde su perfil.</p>
   <h3>Tu código</h3><div class="miCod"><output id="aMio"></output><button class="big quiet" id="aCopiar">Copiar</button></div></div></dialog>
 <dialog id="bares"><div class="hd"><button class="ico" id="bAtras" type="button" aria-label="Volver" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="bTit">Bares</h2><button class="ico" data-close="bares" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="bCuerpo"></div></dialog>
+<dialog id="patron"><h2 id="paT"></h2><p id="paP"></p><button class="big" type="button" data-close="patron">No, seguir yo</button><button class="big quiet" id="paSi" type="button">Sí, pasarle el bar</button></dialog>
 <dialog id="invitacion"><div id="ivC" aria-hidden="true"></div><h2 id="ivT"></h2><p class="hint">Te está esperando en la mesa.</p><button class="big" id="ivSi">Entrar</button><button class="big quiet" id="ivNo">Ahora no</button></dialog>
 <dialog id="entrar"><div class="hd"><button class="ico" id="mVolver" type="button" aria-label="Volver" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="enT">¿Cómo querés entrar?</h2><button class="ico" data-close="entrar" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="enOpc"><p class="hint" id="enP">Con una cuenta tenés tu nombre, tus estadísticas y tus insignias en cualquier celular o compu.</p>
@@ -258,6 +259,6 @@
 <div id="toast" role="status"></div>
 <noscript><p style="position:fixed;inset:0;z-index:99999;margin:0;background:#120b07;color:#fff5dd;padding:60px 24px;text-align:center;font:18px/1.5 sans-serif">El juego necesita JavaScript. Activalo en los ajustes del navegador y volvé a abrir el link.</p></noscript>
 <script src="viejo.js"></script>
-<script type="module" src="app.js?v=257443d3"></script>
+<script type="module" src="app.js?v=1ed2cc59"></script>
 </body>
 </html>

@@ -96,7 +96,7 @@ header{grid-row:1}#mesa>#opp{grid-row:2}#table{grid-row:3}#me{grid-row:4}#ctl{gr
 #oc1 img{width:calc(var(--cw)*.5);border-radius:3px;box-shadow:0 1px 0 rgba(0,0,0,.35);margin:0 calc(var(--cw)*-.05)}
 #oc1:not(.open) img:first-child:not(:only-child){transform:rotate(-9deg) translateY(3px)}#oc1:not(.open) img:last-child:not(:only-child){transform:rotate(9deg) translateY(3px)}
 #oc1.open{bottom:calc(var(--cw)*-.5)}
-#oc1.open img{width:calc(var(--cw)*.74);margin:0 3px}
+#oc1.open .vis{width:calc(var(--cw)*.74);margin:0 3px}
 .mini0{width:34px;height:34px;border-radius:50%;background:var(--felt);overflow:hidden;align-self:center;flex:none}.mini0 .pj{height:44px;margin:-2px 0 0 -2px}
 #pj0{display:none}.pc #pj0{display:block;position:absolute;left:0;bottom:-16px;height:calc(var(--cw)*1.85);aspect-ratio:336/378}.pc .mini0{display:none}
 #oppOff{position:absolute;inset:auto 0 0;text-align:center;background:var(--deep);border-radius:8px;padding:8px 12px;z-index:3}
@@ -325,12 +325,12 @@ body.pc.jugando{background:linear-gradient(#17100b,#0d0907)}
 .cuatro .placa.mio{box-shadow:inset 0 0 0 1.5px #d9b13b}.cuatro .placa.word{box-shadow:0 0 0 3px var(--oro)}
 .placa span{overflow:hidden;text-overflow:ellipsis}.placa i{font:700 13px/1 Asap;background:var(--oro);color:#2a2000;border-radius:4px;padding:2px 5px}.placa em{font-style:normal}
 .cuatro{--cw:clamp(44px,min(16.4vw,calc((100*var(--vh) - 330px)/6.1)),96px)}
-.cuatro #mesa>#opp{height:calc(var(--cw)*1.62)}.cuatro #pl1{bottom:-19px}.cuatro #oc1{bottom:4px;left:calc(50% + var(--cw)*.62)}.cuatro #oc1 img{width:calc(var(--cw)*.36)}.cuatro #oc1.open{bottom:-4px;left:auto;right:0}.cuatro #oc1.open img{width:calc(var(--cw)*.62)}
+.cuatro #mesa>#opp{height:calc(var(--cw)*1.62)}.cuatro #pl1{bottom:-19px}.cuatro #oc1{bottom:4px;left:calc(50% + var(--cw)*.62)}.cuatro #oc1 img{width:calc(var(--cw)*.36)}.cuatro #oc1.open{bottom:-4px;left:auto;right:0}.cuatro #oc1.open .vis{width:calc(var(--cw)*.62)}
 .cuatro #table{display:block;margin-top:20px}
 .cuatro .lado{display:block;position:absolute;top:0;width:calc(var(--cw)*1.36);height:calc(var(--cw)*1.86);z-index:1}.cuatro .izq{left:-8px}.cuatro .der{right:-8px}
 .pjl{height:calc(var(--cw)*1.5);display:flex;justify-content:center}.cuatro .lado .placa{top:calc(var(--cw)*1.42)}
 .ocl{position:absolute;display:flex;bottom:calc(var(--cw)*-.33);left:50%;transform:translateX(-50%)}.ocl img{width:calc(var(--cw)*.34);border-radius:2px;margin:0 1px;box-shadow:0 1px 2px rgba(0,0,0,.5)}
-.ocl.open{z-index:4;bottom:calc(var(--cw)*-.72)}.ocl.open img{width:calc(var(--cw)*.6);margin:0 calc(var(--cw)*-.07)}
+.ocl.open{z-index:4;bottom:calc(var(--cw)*-.72)}.ocl.open .vis{width:calc(var(--cw)*.6);margin:0 calc(var(--cw)*-.07)}
 .cuatro #tricks{display:block;position:absolute;inset:0;transform:none!important}
 /* El mazo va al lado de quien repartió; las bazas viejas, del lado contrario */
 .lado .say{transform:none;max-width:62vw;left:0;top:calc(var(--cw)*.5)}.der .say{left:auto;right:0}.lado .say span{font-size:23px;padding:6px 14px 7px}
@@ -342,7 +342,7 @@ body.pc.jugando{background:linear-gradient(#17100b,#0d0907)}
 #habla button{min-height:38px;border-radius:19px;font:italic 800 18px/1 Asap;color:#ffe9b8;background:linear-gradient(#5b3520,#3a2012);box-shadow:inset 0 0 0 1.5px rgba(242,194,48,.55),0 2px 4px rgba(0,0,0,.35)}
 #habla button:active{transform:scale(.96);background:var(--oro);color:#2a2000}
 .cuatro{--cw:clamp(42px,min(16.4vw,calc((100*var(--vh) - 368px)/6.1)),96px)}
-.cuatro #oc1.open{right:0;left:auto;bottom:0}.cuatro #oc1.open img{width:calc(var(--cw)*.66);margin:0 0 0 calc(var(--cw)*-.12);box-shadow:-1px 1px 4px rgba(0,0,0,.5)}
+.cuatro #oc1.open{right:0;left:auto;bottom:0}.cuatro #oc1.open .vis{width:calc(var(--cw)*.66);margin:0 0 0 calc(var(--cw)*-.12);box-shadow:-1px 1px 4px rgba(0,0,0,.5)}
 .placa em{position:absolute;right:-9px;top:-11px;font-size:17px}
 #hand .suelta{width:calc(var(--cw)*1.21);border-radius:8px}
 #ojos{display:flex;align-items:center;gap:3px;color:var(--dim);font-weight:700;font-size:15px}#ojos svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
@@ -360,7 +360,7 @@ body.pc.jugando{background:linear-gradient(#17100b,#0d0907)}
 /* De a cuatro en PC: hay ancho de sobra, así que el mazo entra a la mesa */
 body.pc.cuatro{--cw:min(6.4vw,calc((100*var(--vh) - 40px)/6.35),200px)}
 .pc.cuatro #mesa>#opp{height:calc(var(--cw)*1.5)}.pc.cuatro #pj1,.pc.cuatro #oc1,.pc.cuatro #hand{transform:none}
-.pc.cuatro #oc1.open{left:calc(50% + var(--cw)*.95);right:auto;bottom:2px}.pc.cuatro #oc1.open img{width:calc(var(--cw)*.78);margin:0 3px}
+.pc.cuatro #oc1.open{left:calc(50% + var(--cw)*.95);right:auto;bottom:2px}.pc.cuatro #oc1.open .vis{width:calc(var(--cw)*.78);margin:0 3px}
 .pc.cuatro #table{margin-top:14px;padding:0}
 .pc.cuatro .lado{width:calc(var(--cw)*1.7)}.pc.cuatro .izq{left:2%}.pc.cuatro .der{right:2%}.pc.cuatro .pjl{height:calc(var(--cw)*1.75)}.pc.cuatro .lado .placa{top:calc(var(--cw)*1.66)}.pc.cuatro .lado{height:calc(var(--cw)*2)}
 .pc.cuatro .placa{font-size:18px;padding:3px 12px}
@@ -422,8 +422,13 @@ body.apaisado.cuatro{--cw:clamp(40px,calc((100*var(--vh) - 24px)/6),84px)}
 #dejadas{position:absolute;inset:0;pointer-events:none;z-index:4}#dejadas img{position:absolute;border-radius:5px}
 .placa span{padding-right:1px}
 /* Si una imagen no carga, la carta igual se lee */
-#hand button{position:relative;background:#fffaf0;border-radius:8px}#hand button>.chapa{width:46%;font-size:24px;left:50%;top:50%;translate:-50% -50%;background:none;box-shadow:none}#hand button>.chapa i{width:30px;height:30px}#hand button>img{position:relative}.cf.rota,.mz.rota{opacity:0}
-.cuatro .naipe{background:#fffaf0;border-radius:5px}
+#hand button{position:relative;background:#fffaf0;border-radius:8px}#hand button>img{position:relative}.cf.rota,.mz.rota{opacity:0}
+.naipe{background:#fffaf0;border-radius:5px}
+/* El número y el palo, en la esquina de todas las cartas: la mano, las jugadas, la muestra y las que se muestran */
+body:not(.cuatro) .tk .naipe{position:absolute;width:100%;border-radius:6px}body:not(.cuatro) .tk .naipe img{position:static;display:block}body:not(.cuatro) #mch{left:0;z-index:1}
+.vis{position:relative;display:block;flex:none;background:#fffaf0;border-radius:5px}.vis>img{display:block;width:100%!important;margin:0!important}
+body:not(.cuatro) :is(.tk,.dk) .chapa,#hand .chapa,.vis>.chapa{--g:clamp(14px,calc(var(--cw)*.15),25px);width:calc(var(--g)*1.55);font-size:var(--g);padding:calc(var(--g)*.2) 0 calc(var(--g)*.25);border-radius:6px 0 6px 0;z-index:1}body:not(.cuatro) :is(.tk,.dk) .chapa i,#hand .chapa i,.vis>.chapa i{width:calc(var(--g)*1.08);height:calc(var(--g)*1.08)}
+#hand .vis,#hand .chapa{border-top-left-radius:8px}#hand .vis{border-radius:8px}#hand .chapa{--g:clamp(16px,calc(var(--cw)*.18),30px)}
 .cuatro .placa i{position:absolute;left:50%;top:-12px;transform:translateX(-50%);box-shadow:0 1px 3px rgba(0,0,0,.5)}.cuatro .placa em{z-index:1}
 .cuatro .lado .placa{max-width:calc(100% + 10px)}
 /* Nombres del marcador enteros en pantallas chicas */
@@ -432,7 +437,7 @@ body.apaisado.cuatro{--cw:clamp(40px,calc((100*var(--vh) - 24px)/6),84px)}
 @media (max-width:380px){.celu .mini0{display:none}}
 /* Celular acostado, de a cuatro */
 .apaisado.cuatro #deck.d0{right:0!important;left:auto!important;top:calc(100% - var(--cw)*.1)!important}.apaisado.cuatro #deck #rol{display:none}
-#hand button{padding:0;background:none}#hand button:has(.rota){background:#fffaf0}#hand button>.chapa{visibility:hidden}#hand button:has(.rota)>.chapa{visibility:inherit}
+#hand button{padding:0;background:none}#hand button:has(.rota){background:#fffaf0}
 .apaisado.cuatro #deck.d0{top:calc(100% - var(--cw)*.42)!important}
 .cuatro:not(.pc) #emo0{left:0;bottom:auto;top:-46px;font-size:54px}
 /* Mientras se canta, los botones esperan */
@@ -639,7 +644,7 @@ body:not(.pc) .pie-sala{background:linear-gradient(rgba(13,9,7,0),#0d0907 30px)!
 
 #enGoogle.big{background:#fff;color:#1f1f1f}
 /* Amigos */
-#mAmigos{grid-column:1/-1}#mAmC{display:flex;flex:none;margin:-12px 2px -12px -4px}#mAmC .cara{width:34px;height:40px}#mAmC .cara+.cara{margin-left:-10px}#mAmigos.llama small{color:#ffe08a;font-weight:700}
+#mAmigos{grid-column:1/-1}#mAmC{display:flex;flex:none;margin:-12px 2px -12px -4px}#mAmC .cara{width:34px;height:40px}#mAmC .cara+.cara{margin-left:-10px}.cartel{position:relative}.cartel>.nov{position:absolute;top:calc(-6px - var(--b));right:calc(-4px - var(--b));width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#d3202b;color:#fff;border:2px solid #fff3d6;font:800 17px/1 system-ui,sans-serif;box-shadow:0 2px 5px #0009}.cartel>.nov[hidden]{display:none}
 #amigos{width:min(480px,100%);height:min(100vh,760px);height:min(100dvh,760px)}.pc #amigos{width:min(560px,92vw)}
 .ami{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}.ami li{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.2);border-radius:10px;padding:6px 10px;min-height:62px}.ami li>.cara{width:42px;height:50px;flex:none}.ami li:not(.on)>.cara{filter:grayscale(.8) opacity(.7)}.ami li>div{flex:1;min-width:0;display:grid}.ami b,.ami b .ver{font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.ami small{color:var(--dim);font-size:15px}.ami .on small::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#6fdc7c;margin-right:6px}.ami .big{width:auto;flex:none;min-height:44px;padding:0 14px;font-size:16px}
 #aForm{display:flex;gap:8px}#aForm input{flex:1;min-width:0;min-height:48px;border:0;border-radius:8px;background:var(--deep);color:inherit;padding:0 12px;font-size:17px;text-transform:uppercase}#aForm input::placeholder{text-transform:none}#aForm button{background:var(--ink);color:var(--deep);border-radius:8px;font-weight:700;padding:0 16px}
@@ -658,8 +663,8 @@ body:not(.pc) .pie-sala{background:linear-gradient(rgba(13,9,7,0),#0d0907 30px)!
 @media (max-height:610px) and (orientation:portrait){#home .logo{max-height:17vh;max-height:17dvh}.cartel{min-height:47px}.cartel.grande{min-height:60px;font-size:23px}.cartel.verde.grande{font-size:20px}.menu{gap:6px 8px}.links{gap:12px}.links button{font-size:14.5px}}
 .granks small{display:block}.granks .lema{color:var(--texto,#f0e6cf);margin:1px 0 3px}.rango .lema{grid-column:1/-1;color:var(--dim);font-size:15px;line-height:1.3;margin-top:5px}
 /* Volver atrás: la barra de cada ventana queda a la vista al bajar, y la sala tiene su flecha */
-dialog,.pc dialog{padding-top:0}dialog>.hd{position:sticky;top:0;z-index:6;margin:0 -20px;padding:10px 20px 6px;background:var(--felt)}.pc dialog>.hd{margin:0 -28px;padding:16px 28px 6px}#irse,#invitacion{padding-top:18px!important}.hd>h2{margin-right:auto}#mVolver{margin:0 4px 0 -12px}#mVolver[hidden],#irMenu[hidden],#avisoM[hidden]{display:none}
-#irse{text-align:center}#cabSala{margin-bottom:-6px!important}.pc #cabSala{position:absolute;left:28px;top:20px;width:auto;z-index:3}.pc .sala .cab.atras h2{font-size:28px}
+dialog,.pc dialog{padding-top:0}dialog>.hd{position:sticky;top:0;z-index:6;margin:0 -20px;padding:10px 20px 6px;background:var(--felt)}.pc dialog>.hd{margin:0 -28px;padding:16px 28px 6px}#irse,#patron,#invitacion{padding-top:18px!important}.hd>h2{margin-right:auto}#mVolver{margin:0 4px 0 -12px}#mVolver[hidden],#irMenu[hidden],#avisoM[hidden]{display:none}
+#irse,#patron{text-align:center}#cabSala{margin-bottom:-6px!important}.pc #cabSala{position:absolute;left:28px;top:20px;width:auto;z-index:3}.pc .sala .cab.atras h2{font-size:28px}
 #cabSala .ico,#jugar .cab .ico{background:rgba(12,8,5,.72)}#mesa :is(#pj1,#pl1,.pjl,.lado .placa,#s1 b){cursor:pointer}
 .niveles .lz{color:var(--oro);opacity:1;font-weight:700}.niveles input:checked+span .lz{color:#8a5a00}
 dialog:focus,dialog:focus-visible{outline:none}
@@ -667,7 +672,7 @@ dialog:focus,dialog:focus-visible{outline:none}
 
 /* Bares */
 .ctl{display:block;width:100%;height:100%;overflow:visible}.ctl.di{overflow:hidden}.cbar{display:block;flex:none;width:52px;height:52px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}.cbar.gr{width:92px;height:92px}.cbar.xl{width:148px;height:148px}
-.menu:not(.sinbar) #mAmigos{grid-column:auto}#mBaC{flex:none;width:44px;height:44px;margin:-12px 0 -12px -6px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}#mBares span,#mAmigos span{min-width:0}#mBares small,#mAmigos small{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}#mBares.llama small{color:#ffe08a;font-weight:700}
+.menu:not(.sinbar) #mAmigos{grid-column:auto}#mBaC{flex:none;width:44px;height:44px;margin:-12px 0 -12px -6px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}#mBares span,#mAmigos span{min-width:0}#mBares,#mAmigos{min-width:0}#mBares small,#mAmigos small{overflow-wrap:anywhere}#mBares small,#mAmigos small{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 #mAmigos #mAmC .cara+.cara{display:none}.sinbar #mAmigos #mAmC .cara+.cara{display:block}
 #bares{width:min(480px,100%);height:min(100vh,780px);height:min(100dvh,780px)}.pc #bares{width:min(680px,92vw)}#bAtras{margin:0 4px 0 -12px}#bAtras[hidden]{display:none}
 .bCab{display:flex;align-items:center;gap:14px;margin:4px 0 12px}.bCab>div{display:grid;gap:4px;min-width:0}.bCab b{font:italic 800 26px/1.05 Asap;overflow-wrap:anywhere}.bCab small{font-size:16px;line-height:1.3;color:var(--dim);overflow-wrap:anywhere}
@@ -700,7 +705,7 @@ body.pc:not(.cuatro){--cw:min(7.2vw,calc((100*var(--vh) - 44px)/5.75),230px)}bod
 .pc #mesa>#chat{margin:calc(var(--hh) + 12px) 0 10px}.pc #bar{margin-bottom:8px}
 .pc:not(.cuatro) #mesa>#opp{height:calc(var(--cw)*1.78)}.pc:not(.cuatro) :is(#pj1,#oc1,#tricks,#hand){transform:none}.pc:not(.cuatro) #oc1:not(.open){bottom:calc(var(--cw)*-.24)}.pc:not(.cuatro) #oc1:not(.open) img{width:calc(var(--cw)*.46)}
 .pc:not(.cuatro) #table{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;padding:calc(var(--cw)*.2) 0 0}.pc:not(.cuatro) #tricks{gap:clamp(12px,calc(var(--cw)*.22),36px)}
-.pc:not(.cuatro) #deck{position:absolute;right:calc(var(--cw)*.42);top:calc(var(--cw)*1.62);width:calc(var(--cw)*1.62);transform:none}.pc:not(.cuatro) #deck.rival{top:calc(var(--cw)*.6)}.pc:not(.cuatro) .dk .mz{left:calc(var(--cw)*.6)}
+.pc:not(.cuatro) #deck{position:absolute;right:calc(var(--cw)*.42);top:calc(var(--cw)*1.62);width:calc(var(--cw)*1.76);transform:none}.pc:not(.cuatro) #deck.rival{top:calc(var(--cw)*.6)}.pc:not(.cuatro) .dk .mz{left:calc(var(--cw)*.74)}
 .pc #pj0{border-radius:50%;overflow:hidden;aspect-ratio:1;background:radial-gradient(circle at 50% 35%,#3c2a1b,#170f0a);box-shadow:0 0 0 3px var(--oro),0 5px 14px rgba(0,0,0,.5);display:flex;justify-content:center;align-items:flex-end}.pc #pj0>.pj{height:122%;flex:none;margin-bottom:-26%}
 .pc:not(.cuatro) #pj0{height:calc(var(--cw)*1.25);left:calc(var(--cw)*.5);bottom:calc(var(--cw)*.3)}
 .pc.cuatro #pj0{height:calc(var(--cw)*1.3);bottom:calc(var(--cw)*.12)}
