@@ -358,7 +358,7 @@ body.pc.jugando{background:linear-gradient(#17100b,#0d0907)}
 #hForm{display:flex;gap:8px;margin-top:12px}#hForm input{flex:1;min-width:0;border:0;border-radius:8px;background:var(--deep);padding:0 12px;min-height:46px}#hForm button{background:var(--ink);color:var(--deep);border-radius:8px;font-weight:700;padding:0 16px}
 #finH{font-weight:700;color:var(--oro);font-size:19px}
 /* De a cuatro en PC: hay ancho de sobra, así que el mazo entra a la mesa */
-body.pc.cuatro{--cw:min(6.4vw,calc((100*var(--vh) - 40px)/6.35),150px)}
+body.pc.cuatro{--cw:min(6.4vw,calc((100*var(--vh) - 40px)/6.35),200px)}
 .pc.cuatro #mesa>#opp{height:calc(var(--cw)*1.5)}.pc.cuatro #pj1,.pc.cuatro #oc1,.pc.cuatro #hand{transform:none}
 .pc.cuatro #oc1.open{left:calc(50% + var(--cw)*.95);right:auto;bottom:2px}.pc.cuatro #oc1.open img{width:calc(var(--cw)*.78);margin:0 3px}
 .pc.cuatro #table{margin-top:14px;padding:0}
@@ -584,8 +584,12 @@ body.tuto.celu:not(.cuatro){--cw:clamp(42px,min(19vw,calc((100*var(--vh) - var(-
 .pc .sala .lugares{grid-template-columns:repeat(5,1fr)}.pc .sala .bordados button{width:56px;height:56px}
 .pc .sala #opcHost{grid-template-columns:1fr 1fr;gap:14px 20px}
 .pc .cab.atras{width:min(1080px,92vw);align-self:center;margin-top:auto!important}.pc .cab.atras h2{font-size:38px}
-.pc #jugar{gap:22px}.pc #jugar .modos{width:min(1080px,92vw);margin-top:0;gap:20px}.pc #jugar .cs{height:min(24vh,170px);height:min(24dvh,170px)}.pc #jugar .cs .cara{scale:1.45;transform-origin:50% 100%}.pc #jugar [data-modo^="2"] .cara{scale:1;height:66%;align-self:end;margin:0 -16px}
-.pc #jugar .modos button{padding-bottom:20px}.pc #jugar .modos b{font-size:27px}.pc #jugar .modos small{font-size:16px}.pc #jugar .hint{max-width:none}
+/* El borde dorado va por arriba del dibujo */
+.modos:not(.chico) button{position:relative}.modos:not(.chico) button::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px rgba(242,194,48,.42);pointer-events:none}.modos:not(.chico) button:hover::after{box-shadow:inset 0 0 0 2px var(--oro)}
+/* Jugar en la compu: dos por fila, y los personajes del mismo tamaño en las cuatro. --a es el alto del dibujo */
+.pc #jugar{--a:clamp(84px,21vh,220px);gap:clamp(10px,2.4vh,24px)}.pc #jugar .cab{width:calc(var(--a)*5.1 + 20px);max-width:92vw}.pc #jugar .modos{width:calc(var(--a)*5.1 + 20px);max-width:92vw;margin-top:0;grid-template-columns:1fr 1fr;gap:20px}
+.pc #jugar .cs{height:var(--a);padding-top:10px;background-size:cover;background-position:50% 30%}.pc #jugar .cs .cara,.pc #jugar [data-modo^="2"] .cara{scale:none;height:88%;align-self:end;margin:0 calc(var(--a)*-.14)}.pc #jugar .cs .vs{width:calc(var(--a)*.24)}
+.pc #jugar .modos button{padding-bottom:clamp(8px,1.8vh,18px)}.pc #jugar .modos b{font-size:clamp(20px,3.2vh,30px)}.pc #jugar .modos small{font-size:clamp(15px,2vh,18px)}.pc #jugar .hint{max-width:none}
 .pc #home .menu{width:min(560px,60vw)}
 .pc dialog{width:min(560px,92vw);max-height:min(calc(100vh - 48px),820px);max-height:min(calc(100dvh - 48px),820px);padding:16px 28px 28px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
 .pc #top{width:min(680px,92vw)}.pc #historial{width:min(760px,92vw)}.pc #ayuda{width:min(720px,92vw)}
@@ -683,3 +687,32 @@ dialog:focus,dialog:focus-visible{outline:none}
 .suBar{margin:10px 0}.suBar:empty{display:none}.suBar>span{color:var(--dim)}.deBar{display:flex;align-items:center;gap:12px;width:100%;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.2);color:inherit;text-align:left}.deBar>span:last-child{display:grid;gap:2px;min-width:0}.deBar small{color:var(--dim);font-size:15px}.deBar b{font:italic 800 21px/1.1 Asap;overflow-wrap:anywhere}
 @media (max-height:430px){#bares.charla .bCab{display:none}#bares.charla .seg{margin-bottom:6px}#bares.charla .bPie{grid-template-columns:auto 1fr;padding-top:6px;padding-bottom:8px}#bares.charla .bMesa .big{min-height:44px}}
 .verMas{margin:10px 0 4px}.verMas[hidden]{display:none}#hCuerpo .fila+.fila{margin-top:8px}
+/* La mesa en la compu. Todo centrado en el paño: cartas, manos y mazo adentro de la curva; el tanteador es una sola pieza y los botones de ayuda van sobre la escena. */
+body.pc:not(.cuatro){--cw:min(7.2vw,calc((100*var(--vh) - 44px)/5.75),230px)}body.pc{--hh:clamp(126px,18.5vh,164px)}
+.pc #mesa{max-width:none}.pc #fondo{left:0}
+.pc #pano{margin:-34px -10px -16px;padding:17px 14px 0;border-radius:50% 50% 0 0/calc(var(--cw)*1.15) calc(var(--cw)*1.15) 0 0}.pc #pano::before{border-radius:50% 50% 0 0/calc(var(--cw)*1.08) calc(var(--cw)*1.08) 0 0}
+.pc header{position:static;grid-template-columns:1fr 1fr;gap:0;height:var(--hh);align-self:start;background:rgba(255,255,255,.06);border-radius:14px;overflow:hidden}
+.pc .side,.pc .side.r{background:none;border-radius:0;box-shadow:none;padding:8px 10px;display:grid;align-content:center;justify-items:center;justify-self:stretch;transition:background .2s}.pc .side.r{border-left:1px solid rgba(255,255,255,.12)}
+.pc .side.word{box-shadow:inset 0 3px 0 var(--oro);background:rgba(242,194,48,.09)}
+.pc .side b,.pc .side.r b{display:grid;justify-items:center;gap:2px;position:relative;font-size:19px;line-height:1.1}.pc .side.r b>span{order:-1}.pc .side b>span{max-width:11vw}.pc .side b i{font-size:clamp(34px,5.4vh,46px);line-height:1}.pc .side b .fl{position:absolute;right:-26px;bottom:6px}
+.pc .side .fos,.pc .side.r .fos{margin:6px 0 0;gap:4px 8px;width:auto}.pc .side .fos svg{width:clamp(18px,3vh,25px);height:clamp(18px,3vh,25px)}
+.pc .tools{position:absolute;left:18px;top:14px;flex-direction:row;gap:8px}.pc .tools .ico{background:rgba(12,8,5,.62);border-radius:50%}
+.pc #mesa>#chat{margin:calc(var(--hh) + 12px) 0 10px}.pc #bar{margin-bottom:8px}
+.pc:not(.cuatro) #mesa>#opp{height:calc(var(--cw)*1.78)}.pc:not(.cuatro) :is(#pj1,#oc1,#tricks,#hand){transform:none}.pc:not(.cuatro) #oc1:not(.open){bottom:calc(var(--cw)*-.24)}.pc:not(.cuatro) #oc1:not(.open) img{width:calc(var(--cw)*.46)}
+.pc:not(.cuatro) #table{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;padding:calc(var(--cw)*.2) 0 0}.pc:not(.cuatro) #tricks{gap:clamp(12px,calc(var(--cw)*.22),36px)}
+.pc:not(.cuatro) #deck{position:absolute;right:calc(var(--cw)*.42);top:calc(var(--cw)*1.62);width:calc(var(--cw)*1.62);transform:none}.pc:not(.cuatro) #deck.rival{top:calc(var(--cw)*.6)}.pc:not(.cuatro) .dk .mz{left:calc(var(--cw)*.6)}
+.pc #pj0{border-radius:50%;overflow:hidden;aspect-ratio:1;background:radial-gradient(circle at 50% 35%,#3c2a1b,#170f0a);box-shadow:0 0 0 3px var(--oro),0 5px 14px rgba(0,0,0,.5);display:flex;justify-content:center;align-items:flex-end}.pc #pj0>.pj{height:122%;flex:none;margin-bottom:-26%}
+.pc:not(.cuatro) #pj0{height:calc(var(--cw)*1.25);left:calc(var(--cw)*.5);bottom:calc(var(--cw)*.3)}
+.pc.cuatro #pj0{height:calc(var(--cw)*1.3);bottom:calc(var(--cw)*.12)}
+@media (min-height:760px){.pc #frases{flex-wrap:wrap;overflow:visible;gap:5px}.pc #frases button{padding:5px 10px;font-size:15px;min-height:34px}}
+/* La mesa por armar: el título tiene su lugar y no pisa a los personajes */
+.pc #espera.sala{--pt:max(74px,min(9vh,90px));padding-top:var(--pt)!important}.pc #espera.sala .opc{margin-top:calc(24px - var(--pt))!important}
+@media (max-height:700px){.pc .sala .duelo:not(.d4) .sp{height:min(27vh,250px)}}
+.pc .side b:has(.fl:not([hidden])) :is(.nom0,.nom1){font-size:inherit!important;letter-spacing:0}
+@media (max-height:620px){.pc #espera.sala{--pt:62px;row-gap:8px;padding-bottom:12px}.pc .sala .d4 .sp{height:15vh}.pc #cabSala{top:10px}.pc .sala #invitar .big{min-height:42px}.pc .sala .pie-sala .big{min-height:52px}}
+.tuto.pc{--hh:78px}
+#lado{text-align:center;width:min(440px,94vw)}#lado h2{margin-bottom:12px}#lado .modos{width:100%}#lado .cs{height:84px}#lado .cs .cara{margin:0 -5px}#lado b{font-size:21px;overflow-wrap:anywhere}#lado small{overflow-wrap:anywhere}#lado .hint{margin:12px auto}
+.aca{min-height:44px;margin:-6px 0;padding:0 4px;color:var(--oro);font-weight:700;font-size:15px;line-height:1.1;text-decoration:underline;text-decoration-color:rgba(242,194,48,.6);text-underline-offset:4px}
+#lado{padding-top:20px!important}.duelo.d4,.d4 .seat{align-items:start}.duelo.d4>i{align-self:center}.d4 .seat{align-content:start;align-self:start}
+.pc .sala #invitar{grid-template-columns:1fr 1fr}.pc .sala #invitar>*{grid-column:1/-1}.pc .sala #invitar>#invAmigos{grid-column:1}.pc .sala #invitar>.two{grid-column:2;grid-row:2}.pc .sala #invT{grid-row:3}
+@media (max-height:700px){.pc #espera.sala{--pt:62px;row-gap:8px;padding-bottom:12px}.pc .sala .d4 .sp{height:15vh}.pc #cabSala{top:10px}.pc .sala #rotar{min-height:44px}.pc .sala .pie-sala .big{min-height:52px}.pc .sala #invT{font-size:15px}}
