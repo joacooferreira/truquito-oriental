@@ -406,7 +406,7 @@ body.cuatro:not(.pc){--cw:clamp(42px,min(16.4vw,calc((100*var(--vh) - env(safe-a
 .cuatro .dk{position:relative;width:calc(var(--mw)*1.54);height:calc(var(--mw)*1.68)}
 .cuatro .dk #muestra{position:absolute;width:var(--mw);left:calc(var(--mw)*.27);top:0;border-radius:4px}
 .cuatro .dk .mz{position:absolute;width:var(--mw);left:calc(var(--mw)*.27);top:calc(var(--mw)*.41);transform:rotate(90deg);clip-path:none;filter:none;border-radius:4px;box-shadow:2px 0 0 #fff,3px 0 0 rgba(0,0,0,.4),5px 0 0 #fff,6px 0 0 rgba(0,0,0,.4)}
-#mch{position:absolute;left:calc(var(--mw)*.27);top:0}#mch .chapa{width:20px}#mch:empty{display:none}
+#mch{position:absolute;left:calc(var(--mw)*.27);top:0}#mch:empty{display:none}
 .cuatro #rol{font-size:14px;margin-top:3px;line-height:1.05}.cuatro #rol b{display:none}.cuatro #rol small{font-size:13px}
 .cuatro:not(.pc) #deck.d0{right:-6px;top:calc(100% + 12px)}.cuatro:not(.pc) #deck.d1{left:calc(50% - var(--cw)*2.75);top:calc(var(--cw)*-1.72)}
 .cuatro:not(.pc) #deck.d2{right:-6px;top:calc(var(--cw)*2.06)}.cuatro:not(.pc) #deck.d3{left:-6px;top:calc(var(--cw)*2.06)}
@@ -428,6 +428,8 @@ body.apaisado.cuatro{--cw:clamp(40px,calc((100*var(--vh) - 24px)/6),84px)}
 body:not(.cuatro) .tk .naipe{position:absolute;width:100%;border-radius:6px}body:not(.cuatro) .tk .naipe img{position:static;display:block}body:not(.cuatro) #mch{left:0;z-index:1}
 .vis{position:relative;display:block;flex:none;background:#fffaf0;border-radius:5px}.vis>img{display:block;width:100%!important;margin:0!important}
 body:not(.cuatro) :is(.tk,.dk) .chapa,#hand .chapa,.vis>.chapa{--g:clamp(14px,calc(var(--cw)*.15),25px);width:calc(var(--g)*1.55);font-size:var(--g);padding:calc(var(--g)*.2) 0 calc(var(--g)*.25);border-radius:6px 0 6px 0;z-index:1}body:not(.cuatro) :is(.tk,.dk) .chapa i,#hand .chapa i,.vis>.chapa i{width:calc(var(--g)*1.08);height:calc(var(--g)*1.08)}
+/* De a cuatro el mazo cruzado deja ver solo la parte de arriba de la muestra: número y palo van uno al lado del otro */
+.cuatro #mch .chapa{grid-auto-flow:column;align-items:center;gap:3px;width:max-content;padding:3px 4px}
 #hand .vis,#hand .chapa{border-top-left-radius:8px}#hand .vis{border-radius:8px}#hand .chapa{--g:clamp(16px,calc(var(--cw)*.18),30px)}
 .cuatro .placa i{position:absolute;left:50%;top:-12px;transform:translateX(-50%);box-shadow:0 1px 3px rgba(0,0,0,.5)}.cuatro .placa em{z-index:1}
 .cuatro .lado .placa{max-width:calc(100% + 10px)}
@@ -706,9 +708,11 @@ body.pc:not(.cuatro){--cw:min(7.2vw,calc((100*var(--vh) - 44px)/5.75),230px)}bod
 .pc:not(.cuatro) #mesa>#opp{height:calc(var(--cw)*1.78)}.pc:not(.cuatro) :is(#pj1,#oc1,#tricks,#hand){transform:none}.pc:not(.cuatro) #oc1:not(.open){bottom:calc(var(--cw)*-.24)}.pc:not(.cuatro) #oc1:not(.open) img{width:calc(var(--cw)*.46)}
 .pc:not(.cuatro) #table{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;padding:calc(var(--cw)*.2) 0 0}.pc:not(.cuatro) #tricks{gap:clamp(12px,calc(var(--cw)*.22),36px)}
 .pc:not(.cuatro) #deck{position:absolute;right:calc(var(--cw)*.42);top:calc(var(--cw)*1.62);width:calc(var(--cw)*1.76);transform:none}.pc:not(.cuatro) #deck.rival{top:calc(var(--cw)*.6)}.pc:not(.cuatro) .dk .mz{left:calc(var(--cw)*.74)}
-.pc #pj0{border-radius:50%;overflow:hidden;aspect-ratio:1;background:radial-gradient(circle at 50% 35%,#3c2a1b,#170f0a);box-shadow:0 0 0 3px var(--oro),0 5px 14px rgba(0,0,0,.5);display:flex;justify-content:center;align-items:flex-end}.pc #pj0>.pj{height:122%;flex:none;margin-bottom:-26%}
-.pc:not(.cuatro) #pj0{height:calc(var(--cw)*1.25);left:calc(var(--cw)*.5);bottom:calc(var(--cw)*.3)}
-.pc.cuatro #pj0{height:calc(var(--cw)*1.3);bottom:calc(var(--cw)*.12)}
+/* Mi personaje, sin marco: apoyado en el borde de abajo de la pantalla, como los demás en el suyo */
+.pc #pj0{bottom:-14px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45));pointer-events:none}
+.pc:not(.cuatro) #pj0{height:calc(var(--cw)*1.75);left:calc(var(--cw)*.3)}
+.pc.cuatro #pj0{height:calc(var(--cw)*1.6)}
+@media (max-height:620px){.pc.cuatro #frases{display:none}}
 @media (min-height:760px){.pc #frases{flex-wrap:wrap;overflow:visible;gap:5px}.pc #frases button{padding:5px 10px;font-size:15px;min-height:34px}}
 /* La mesa por armar: el título tiene su lugar y no pisa a los personajes */
 .pc #espera.sala{--pt:max(74px,min(9vh,90px));padding-top:var(--pt)!important}.pc #espera.sala .opc{margin-top:calc(24px - var(--pt))!important}
