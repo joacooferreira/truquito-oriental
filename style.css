@@ -818,3 +818,5 @@ body{-webkit-touch-callout:none}img,button,.cara{-webkit-touch-callout:none;-web
 .pc #estilo section:has(.mazos){grid-column:1/-1}@media(max-width:350px){.celu .menu>.bEstilo #mEsC{width:36px;margin-left:-12px}.celu .menu>.bEstilo #mEsC .cara{width:38px;height:43px}}
 .pc #ajustes>.big{align-self:start}
 @media(max-width:350px){.seat small{font-size:13px;gap:4px;white-space:nowrap}.seat small:not(:empty)::before{width:8px;height:8px;flex:none}}
+.pc #irMenu{grid-column:1/-1}
+#ajustes[data-juego] :is(.irE,.bHist,.bTop,.bInst),#ajustes[data-juego]>.hint,#ajustes[data-juego] section:has(.version){display:none}#reOpc>summary{cursor:pointer;font-weight:700;font-size:18px;padding:10px 0}#reOpc[open]{display:grid;gap:10px}.dosB{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dosB .big{margin:0;padding-inline:6px}#rp{cursor:pointer}#revancha small{display:block;font-size:14px;font-weight:600;opacity:.85}#florB.perros>span{font-size:24px;font-weight:800}
