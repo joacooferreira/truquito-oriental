@@ -733,5 +733,6 @@ body.pc:not(.cuatro){--cw:min(7.2vw,calc((100*var(--vh) - 44px)/5.75),230px)}bod
 .cuatro:not(.pc) #opp .say.ch span{font-size:16px;padding:5px 9px 6px;line-height:1.1}
 /* Lo dicho en la mesa va en el chat como un renglón, sin globo: así entran varios y los mensajes de la gente se distinguen. */
 #msgs p.d,.pc #msgs p.d:not(.y){font-size:15px;line-height:1.25;padding:0 4px;background:none;color:var(--ink);max-width:100%}#msgs p.d.y{color:var(--dim)}#msgs p.d b{display:inline;font-size:inherit;margin-right:6px}#msgs p.d+p.d{margin-top:-3px}
-.cuatro .lado:has(.say.ch span){z-index:9}
+#table:has(#deck.d1) .lado:has(.say.ch span){z-index:9} /* solo cuando el mazo está arriba: si está al lado, sus cartas taparían la muestra */
 @media(min-width:1600px){.pc .say.ch span{font-size:23px}.pc .say.ch{max-width:330px}.pc #msgs p.d,.pc #msgs p.d:not(.y){font-size:17px}}
+#mesa:not(.cuatro):has(#deck.rival) #opp .say.ch,body:not(.pc):not(.cuatro) #mesa:has(#deck.rival) #opp .say.ch{max-width:min(46vw,270px)}
