@@ -15,7 +15,7 @@
 <link rel="icon" href="icono.png">
 <link rel="apple-touch-icon" href="icono.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=9cd716de">
+<link rel="stylesheet" href="style.css?v=358e728b">
 <title>Truquito Oriental</title>
 </head>
 <body data-mesa="verde">
@@ -56,6 +56,7 @@
 <main id="espera" class="screen sala" hidden>
   <div class="cab atras" id="cabSala"><button class="ico bAtras" aria-label="Salir de la mesa"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>La mesa</h2></div>
   <div class="duelo" id="duelo"></div>
+  <p class="hint" id="mBar" hidden></p>
   <div id="invitar"><div id="corto" hidden><span>Código de la mesa</span><output id="cortoC"></output></div><button class="big" id="invAmigos">Invitar a un amigo</button><p class="hint" id="invT"></p><output id="link"></output><div class="two"><button class="big" id="share">Pasar el link</button><button class="big quiet" id="copy">Copiar link</button></div></div>
   <button class="big quiet" id="rotar" hidden>Cambiar equipos</button>
   <div class="opc">
@@ -157,6 +158,7 @@
     <label class="row"><span>Animaciones</span><input type="checkbox" class="sw" data-s="anim"></label>
     <label class="row"><span>Ver reacciones del rival</span><input type="checkbox" class="sw" data-s="reacciones"></label>
     <label class="row"><span>Que los bots charlen</span><input type="checkbox" class="sw" data-s="labia"></label>
+    <label class="row"><span>Dichos al cantar</span><input type="checkbox" class="sw" data-s="dichos"></label>
   </section>
   <button class="big quiet bHist">Mi perfil</button><button class="big quiet bTop">El Top</button>
   <button class="big quiet bInst" hidden>Instalar como app</button>
@@ -260,6 +262,6 @@
 <div id="toast" role="status"></div>
 <noscript><p style="position:fixed;inset:0;z-index:99999;margin:0;background:#120b07;color:#fff5dd;padding:60px 24px;text-align:center;font:18px/1.5 sans-serif">El juego necesita JavaScript. Activalo en los ajustes del navegador y volvé a abrir el link.</p></noscript>
 <script src="viejo.js"></script>
-<script type="module" src="app.js?v=9cd716de"></script>
+<script type="module" src="app.js?v=358e728b"></script>
 </body>
 </html>

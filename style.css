@@ -736,3 +736,44 @@ body.pc:not(.cuatro){--cw:min(7.2vw,calc((100*var(--vh) - 44px)/5.75),230px)}bod
 #table:has(#deck.d1) .lado:has(.say.ch span){z-index:9} /* solo cuando el mazo está arriba: si está al lado, sus cartas taparían la muestra */
 @media(min-width:1600px){.pc .say.ch span{font-size:23px}.pc .say.ch{max-width:330px}.pc #msgs p.d,.pc #msgs p.d:not(.y){font-size:17px}}
 #mesa:not(.cuatro):has(#deck.rival) #opp .say.ch,body:not(.pc):not(.cuatro) #mesa:has(#deck.rival) #opp .say.ch{max-width:min(46vw,270px)}
+/* ---------- El panel de la partida: carteles pintados, pizarras y pared de tablas, como el menú ---------- */
+:is(#resp,#acts,#habla,#fChat) button{position:relative;isolation:isolate;background:none!important;box-shadow:none!important;border-radius:4px;font:italic 800 18px/1.02 Asap,sans-serif!important;color:#3a2412!important;text-shadow:0 1px 0 rgba(255,255,255,.55);--ct:url(cartel-crema.webp);--cb:13px}
+:is(#resp,#acts,#habla,#fChat) button::before{content:"";position:absolute;inset:0;z-index:-1;border:var(--cb) solid transparent;border-image:var(--ct) 61 fill/var(--cb) stretch;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55));transition:filter .15s}
+:is(#resp,#acts,#habla,#fChat) button:is(.yes,.no,.mine,.call,.perr):enabled,:is(#habla,#fChat) button{color:#fff3d6!important;text-shadow:0 2px 3px rgba(0,0,0,.8)}
+#resp .yes:enabled,#acts button.call:enabled,#fChat button{--ct:url(cartel-oro.webp)}#resp .no:enabled,#acts .perr:enabled{--ct:url(cartel-bordo.webp)}#acts button.mine{--ct:url(cartel-verde.webp)}#habla button{--ct:url(cartel-madera.webp)}
+#resp .yes:enabled::before,#acts button.call:enabled::before{filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) brightness(1.35) saturate(1.1)}#resp .no:enabled::before{filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)) brightness(1.45) saturate(1.15)}
+:is(#resp,#acts) button:disabled{opacity:1;color:#b9ab93!important;text-shadow:0 1px 2px #000;--ct:url(cartel-madera.webp)}:is(#resp,#acts) button:disabled::before{filter:brightness(.62) saturate(.7)}
+@media(hover:hover){:is(#resp,#acts,#habla,#fChat) button:enabled:hover::before{filter:drop-shadow(0 4px 4px rgba(0,0,0,.6)) brightness(1.12)}}
+/* Pared y mostrador */
+#ctl{position:relative;isolation:isolate}#ctl::before{content:"";position:absolute;z-index:-1;inset:-4px -14px -14px;background:linear-gradient(#a9713f,#7a4823 4px,#3d1f10 8px,rgba(0,0,0,.55) 9px,transparent 20px),url(pared.webp) 50% 0/360px auto}
+:is(.pc,.apaisado) #ctl::before{display:none}body.pc.jugando{background:#0d0907}
+:is(.pc,.apaisado) #mesa::after{content:"";position:absolute;z-index:0;top:0;bottom:0;right:0;width:calc(clamp(330px,26vw,460px) + 34px);background:linear-gradient(90deg,rgba(0,0,0,.7),transparent 26px),url(pared.webp) 50% 0/cover}
+#st strong{font-style:italic;font-weight:800;color:#fff3d6;text-shadow:0 2px 3px rgba(0,0,0,.8)}#st span{color:#d9c9a8}
+#bar .ico{color:#e7c98a}#reloj{background:rgba(0,0,0,.5);box-shadow:0 0 0 1px rgba(201,155,74,.45);border-radius:3px}#reloj i{background:linear-gradient(#f3cf73,#b9832b)}
+/* Marcador: pizarra con los números en tiza */
+.side{position:relative;isolation:isolate}
+.pc header{background:none;border-radius:0;overflow:visible}body.pc{--hh:clamp(150px,21.5vh,190px)}
+.pc #s0::before,:is(.celu,.apaisado) .side::before,.pc #chat::before,:is(.celu,.apaisado) #chat::before{content:"";position:absolute;inset:0;z-index:-1;border:20px solid transparent;border-image:url(pizarra.webp) 60 fill/20px stretch;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}.pc #s0::before{right:-100%}
+.side b{color:#e9e3d2}.side b i{font-family:Tiza,Asap,sans-serif;font-weight:400;color:#fdfaf0}
+.pc .side,.pc .side.word{background:none;box-shadow:none}.pc .side.r{border-left:0}.pc .side.r::after{content:"";position:absolute;left:-1px;top:26px;bottom:26px;border-left:2px dashed rgba(253,250,240,.28)}
+.side.word b span{color:#ffd467}.pc .side.word b>span{border-bottom:2px solid #ffd467;padding-bottom:1px}
+.pc .side,.pc .side.r{padding:14px 12px 12px;align-content:center}.pc .side b i{font-size:clamp(38px,5.6vh,54px);line-height:.95}.pc .side .fos,.pc .side.r .fos{margin:4px 0 0;gap:3px 8px}.pc .side .fos svg{width:clamp(17px,2.6vh,24px);height:clamp(17px,2.6vh,24px)}
+.fos .bn{border-color:rgba(253,250,240,.3)}
+:is(.celu,.apaisado) .side{padding:9px 13px 10px;min-width:118px}:is(.celu,.apaisado) .side b,:is(.celu,.apaisado) .side.r b{justify-content:center;align-items:center}:is(.celu,.apaisado) .side .fos,:is(.celu,.apaisado) .side.r .fos{margin:2px auto 0;gap:2px 7px}:is(.celu,.apaisado) .fos svg{width:17px;height:17px}:is(.celu,.apaisado) .side::before{border-width:14px;border-image-width:14px}:is(.celu,.apaisado) .side b i,:is(.celu,.apaisado) .side b i{font-size:34px;line-height:.9}
+/* Chat: otra pizarra */
+.pc #chat,:is(.celu,.apaisado) #chat{background:none;isolation:isolate}.pc #chat{padding:18px 22px 18px;position:relative}:is(.celu,.apaisado) #chat{padding:20px 24px max(22px,env(safe-area-inset-bottom));border-radius:0;box-shadow:0 -10px 30px rgba(0,0,0,.6)}.pc #chat::before,:is(.celu,.apaisado) #chat::before{border-width:24px;border-image-width:24px}
+#chat .hd h2{font-style:italic;font-weight:800;color:#ffd467}
+#msgs{scrollbar-width:thin;scrollbar-color:#8f6a3a transparent}#msgs::-webkit-scrollbar{width:8px}#msgs::-webkit-scrollbar-thumb{background:#8f6a3a;border-radius:4px}#msgs::-webkit-scrollbar-track{background:none}
+#frases button,.pc #frases button{background:none;box-shadow:inset 0 0 0 1.5px rgba(253,250,240,.34);color:#efe9d8;border-radius:16px}
+#tChat,.pc #tChat{background:rgba(0,0,0,.3);box-shadow:inset 0 0 0 1.5px rgba(201,155,74,.55);border-radius:5px;color:#fdfaf0}
+.apaisado #mesa::after{width:44%}.apaisado header{padding-top:2px}
+.apaisado header .mini0{display:none}
+:is(.celu,.apaisado) header{align-items:stretch}:is(.celu,.apaisado) .tools{align-self:start}
+/* Un canto con dicho es más largo: va un poco más chico para no tapar la mesa */
+.say.dc{max-width:min(78vw,340px)}.say.dc span,.pc .say.dc span{font-size:21px;line-height:1.1;text-align:center;text-wrap:balance}.pc .say.dc span{font-size:24px}.cuatro:not(.pc) .lado .say.dc span{font-size:17px}
+#florB>b{max-width:10.5em;text-wrap:balance}
+#florB.largo>b{font-size:27px;max-width:11em}.pc #florB.largo>b{font-size:36px}#florB.largo>i{font-size:52px}
+#me .say.dc{top:auto;bottom:calc(100% - 2px)}#resp .per{font-size:15.5px!important}
+body:not(.pc):not(.cuatro) #mesa:has(#deck.rival) #opp .say.dc{max-width:46vw}body:not(.pc):not(.cuatro) #mesa:has(#deck.rival) #opp .say.dc span{font-size:19px;padding:7px 12px 8px}
+.cuatro:not(.pc) #opp .say.dc{max-width:min(50vw,200px)}.cuatro:not(.pc) #opp .say.dc span{font-size:18px;padding:6px 10px 7px}
+.cuatro:not(.pc) .lado .say.ch{max-width:min(calc(50vw - 44px),210px)}.cuatro:not(.pc) .der .say.ch{max-width:min(calc(50vw - 44px),210px)}@media(max-width:380px){.cuatro:not(.pc) .lado .say.ch span{font-size:15px;padding:4px 7px 5px}}
