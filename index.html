@@ -15,13 +15,14 @@
 <link rel="icon" href="icono.png">
 <link rel="apple-touch-icon" href="icono.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=4bc583ab">
+<link rel="stylesheet" href="style.css?v=656a7dd4">
 <title>Truquito Oriental</title>
 </head>
 <body data-mesa="verde">
 
+<div id="actu" role="alertdialog" aria-labelledby="acT" hidden><div><img src="logo.webp" alt=""><h2 id="acT">Hay una versión nueva</h2><p>El juego se actualiza solo en unos segundos. No perdés nada.</p><p id="acMas" hidden>¿Sigue saliendo esto? En la compu apretá F5. En el celular, cerrá el juego y volvé a abrirlo.</p><button class="big" id="acYa">Actualizar ahora</button></div></div>
 <main id="home" class="screen" hidden>
-  <div class="cab"><button id="bPerfil"><span id="pfC"></span><span><b id="pfN"></b><small id="pfS"></small></span></button></div>
+  <div class="cab"><span id="gente" role="status" hidden></span><button id="bPerfil"><span id="pfC"></span><span><b id="pfN"></b><small id="pfS"></small></span></button></div>
   <h1><img class="logo" src="logo.webp" alt="Truquito Oriental" width="943" height="635"></h1>
   <nav class="menu" aria-label="Menú">
     <p id="pausa" role="status" hidden>Estamos por actualizar el juego. En unos minutos podés jugar otra.</p>
@@ -30,19 +31,29 @@
     <button class="cartel verde grande" id="mTuto"><i class="im i1"></i><span>Aprender a jugar<small id="mTutoS"></small></span></button>
     <button class="cartel verde" id="mAmigos"><i id="mAmC" aria-hidden="true"></i><span>Amigos<small id="mAmS"></small></span><b class="nov" role="img" aria-label="Tenés algo nuevo" hidden>!</b></button>
     <button class="cartel verde" id="mBares"><i id="mBaC" aria-hidden="true"></i><span>Bares<small id="mBaS"></small></span><b class="nov" role="img" aria-label="Tenés algo nuevo" hidden>!</b></button>
-    <button class="cartel bordo bTop"><i class="im i2"></i><span>El Top</span></button>
-    <button class="cartel bordo bHist"><i class="im i3"></i><span>Mi perfil</span></button>
+    <button class="cartel verde bEstilo" id="mEstilo"><i id="mEsC" aria-hidden="true"></i><span>Personalizar</span></button>
+    <button class="cartel verde bHist"><i class="im i3"></i><span>Mi perfil</span></button>
+    <div class="tres"><button class="cartel bordo bTop"><i class="im i2"></i><span>El Top</span></button>
     <button class="cartel bordo bAyuda"><i class="im i5"></i><span>Reglas</span></button>
-    <button class="cartel bordo" id="mAjustes"><i class="im i4"></i><span>Ajustes</span></button>
+    <button class="cartel bordo" id="mAjustes"><i class="im i4"></i><span>Ajustes</span></button></div>
   </nav>
   <div class="links"><button id="mCodigo">Tengo un link o un código</button><button id="mCuenta" hidden></button><button class="bInst" hidden>Instalar como app</button></div>
 </main>
 
 <main id="jugar" class="screen" hidden>
   <div class="cab atras"><button class="ico volverMenu" aria-label="Volver al menú"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>¿Qué jugamos?</h2></div>
-  <div id="modos" class="modos"></div>
-  <p class="hint">¿Te invitaron? Poné acá abajo el código de la mesa, o abrí el link que te pasaron.</p>
+  <div id="modos">
+    <button class="cartel oro grande" id="mBuscar"><i class="im i0"></i><span>Buscar partida<small id="mBuscarS">1 contra 1 con quien esté conectado</small></span></button>
+    <section><h3>Con amigos</h3><div class="modos" id="mConGente"></div></section>
+    <section><h3>Contra bots</h3><div class="modos" id="mConBots"></div></section>
+  </div>
   <details id="codigo"><summary>Tengo un link o un código</summary><form id="fCod"><input id="tCod" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Código o link de la mesa" placeholder="Código, como #K7P4"><button>Entrar</button></form></details>
+</main>
+
+<main id="buscar" class="screen" hidden>
+  <div class="cab atras"><button class="ico bAtras" aria-label="Dejar de buscar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Buscar partida</h2></div>
+  <div class="busq" role="status"><div class="vsB"><span id="buYo"></span><i class="vs"></i><span id="buEl"><b>?</b></span></div><h3 id="buT"></h3><p id="buP"></p><p class="hint" id="buG"></p></div>
+  <div class="buB"><button class="big" id="buBot" hidden>Jugar con un bot</button><button class="big quiet" id="buNo">Dejar de buscar</button></div>
 </main>
 
 <main id="tuto" hidden>
@@ -61,19 +72,15 @@
   <div id="invitar"><div id="corto" hidden><span>Código de la mesa</span><output id="cortoC"></output></div><button class="big" id="invAmigos">Invitar a un amigo</button><p class="hint" id="invT"></p><output id="link"></output><div class="two"><button class="big" id="share">Pasar el link</button><button class="big quiet" id="copy">Copiar link</button></div></div>
   <button class="big quiet" id="rotar" hidden>Cambiar equipos</button>
   <div class="opc">
-    <fieldset id="modoF"><legend>Qué jugamos</legend><div id="modo" class="modos chico"></div></fieldset>
     <fieldset id="nivF" hidden><legend>Qué tan bravos los bots</legend><div class="seg niveles" id="nivel"></div></fieldset>
-    <label class="row eleg"><span>Tu nombre</span><input id="nombre" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="Tu nombre"></label>
-    <fieldset class="eleg"><legend>Tu personaje</legend><div class="pjs"></div></fieldset>
-    <div class="par eleg"><fieldset><legend>Tu mazo</legend><div class="mazos"></div></fieldset>
-    <fieldset><legend>Tu mesa</legend><div class="colores"></div></fieldset></div>
-    <fieldset class="eleg"><legend>Dónde jugás</legend><div class="lugares"></div></fieldset>
-    <fieldset class="eleg"><legend>Bordado del paño</legend><div class="bordados"></div></fieldset>
     <div id="opcHost"><fieldset><legend>A cuántos puntos</legend><div class="seg"><label><input type="radio" name="pts" value="20"><span>20</span></label><label><input type="radio" name="pts" value="30"><span>30</span></label><label><input type="radio" name="pts" value="40"><span>40</span></label></div></fieldset>
     <fieldset><legend>Tiempo por jugada</legend><div class="seg"><label><input type="radio" name="time" value="15"><span>15 s</span></label><label><input type="radio" name="time" value="30"><span>30 s</span></label><label><input type="radio" name="time" value="60"><span>60 s</span></label><label><input type="radio" name="time" value="0"><span>Libre</span></label></div></fieldset>
+    <details id="masOpc"><summary>Más opciones<small id="masOpcS"></small></summary><div>
+    <label class="row"><span>Jugar con flor</span><input type="checkbox" class="sw" id="flor1"></label>
     <fieldset><legend>La falta envido, si todos están en malas</legend><div class="seg"><label><input type="radio" name="falta" value="buenas"><span>Hasta las buenas</span></label><label><input type="radio" name="falta" value="todo"><span>Toda la partida</span></label></div></fieldset>
     <fieldset><legend>Quién puede echar los perros</legend><div class="seg"><label><input type="radio" name="perros" value="atras"><span>El que pierde</span></label><label><input type="radio" name="perros" value="siempre"><span>Cualquiera</span></label><label><input type="radio" name="perros" value="no"><span>Nadie</span></label></div></fieldset>
-    <label class="row"><span>Jugar con flor</span><input type="checkbox" class="sw" id="flor1"></label></div>
+    <fieldset id="modoF"><legend>Cambiar de modo</legend><div id="modo" class="modos chico"></div></fieldset></div></details></div>
+    <div class="mio"><span id="miCara"></span><div><b id="miNombre"></b><small>Así te ven en la mesa</small></div><button type="button" class="big quiet bEstilo">Personalizar</button></div>
     <p class="hint" id="opcGuest"></p>
     <button class="big quiet" id="mirarYo" hidden>Prefiero mirar</button><button class="big quiet" id="jugarYo" hidden>Quiero jugar</button>
   </div>
@@ -123,7 +130,7 @@
     <h2></h2><p id="finP"></p><p id="finH" hidden></p><div id="finL" hidden></div>
     <div class="podio"><div id="pd0"><div class="fp" data-pj="0"></div><b class="pn0"></b><ul id="pr0"></ul></div><div id="pd1"><div class="fp" data-pj="1"></div><b class="pn1"></b><ul id="pr1"></ul></div><div id="pd2"><div class="fp" data-pj="2"></div><b class="pn2"></b><ul id="pr2"></ul></div><div id="pd3"><div class="fp" data-pj="3"></div><b class="pn3"></b><ul id="pr3"></ul></div></div>
     <section id="mentira"><h3>La mejor mentira</h3><div id="rp"><div class="rpj"></div><div class="rcs"></div><div class="rsay"></div></div><p id="rpT"></p><button class="big quiet" id="rpB">Ver de nuevo</button></section>
-    <button class="big" id="revancha">Revancha</button><button class="big quiet" id="aSala">Volver a armar la mesa</button><button class="big quiet" id="topFin">Ver el Top</button><button class="big quiet" id="cerrarFin">Ver la mesa</button><button class="big quiet" id="finMenu">Salir al menú</button>
+    <button class="big" id="revancha">Revancha</button><button class="big quiet" id="aSala">Volver a armar la mesa</button><button class="big quiet" id="otroRival" hidden>Buscar otro rival</button><button class="big quiet" id="topFin">Ver el Top</button><button class="big quiet" id="cerrarFin">Ver la mesa</button><button class="big quiet" id="finMenu">Salir al menú</button>
   </div></div>
 </main>
 
@@ -140,11 +147,7 @@
     <button class="big quiet" id="aSala2">Volver a armar la mesa para cambiar de modo</button></div>
     <button class="big quiet" id="share2">Pasar el link de nuevo</button>
   </section>
-  <section><h3>Tu personaje</h3><label class="row"><span>Nombre</span><input id="nombre2" maxlength="14" autocomplete="off" aria-label="Tu nombre" placeholder="Tu nombre"></label><div class="pjs"></div></section>
-  <section><h3>Tu mazo</h3><div class="mazos"></div></section>
-  <section><h3>Mesa</h3><div class="colores"></div></section>
-  <section><h3>Bordado del paño</h3><div class="bordados"></div></section>
-  <section><h3>Dónde jugás</h3><div class="lugares"></div></section>
+  <section class="irE"><button class="big bEstilo">Personalizar</button><p class="hint">Tu nombre, personaje, mazo, mesa y lugar.</p></section>
   <section><h3>Sonido</h3>
     <label class="row"><span>Música</span><input type="checkbox" class="sw" data-s="musica"></label>
     <label class="row"><span>Volumen de la música</span><input type="range" min="0" max="100" data-s="volumen"></label>
@@ -165,6 +168,17 @@
   <button class="big quiet bInst" hidden>Instalar como app</button>
   <p class="hint">Cartas: Naipes libres, de Basquetteur (Wikimedia Commons), <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>, convertidas a WebP y con el dorso en otros colores. Instrumentos: FluidR3 GM, <a href="https://creativecommons.org/licenses/by/3.0/us/" target="_blank" rel="noopener">CC BY 3.0</a>. Personajes, fondo y logo: ilustraciones hechas con Gemini para este juego.</p>
   <section><details class="version"><summary id="verN"></summary><div id="verL"></div></details></section>
+</dialog>
+
+<dialog id="estilo"><div class="hd"><h2>Personalizar</h2><button class="ico" data-close="estilo" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="escena" aria-hidden="true"><div class="esP"></div><div class="esM"><i class="esB"></i><span class="esC"><img alt=""><img alt=""><img alt=""></span></div><b id="esN"></b></div>
+  <section><label class="row"><span>Tu nombre</span><input id="nombre" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="Tu nombre" placeholder="Tu nombre"></label></section>
+  <section><h3>Personaje</h3><div class="pjs"></div></section>
+  <section><h3>Mazo</h3><div class="mazos"></div></section>
+  <section><h3>Color de la mesa</h3><div class="colores"></div></section>
+  <section><h3>Bordado del paño</h3><div class="bordados"></div></section>
+  <section><h3>Dónde jugás</h3><div class="lugares"></div></section>
+  <button class="big" data-close="estilo">Listo</button>
 </dialog>
 
 <dialog id="ayuda"><div class="hd"><h2>Reglas</h2><button class="ico" data-close="ayuda" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -263,6 +277,6 @@
 <div id="toast" role="status"></div>
 <noscript><p style="position:fixed;inset:0;z-index:99999;margin:0;background:#120b07;color:#fff5dd;padding:60px 24px;text-align:center;font:18px/1.5 sans-serif">El juego necesita JavaScript. Activalo en los ajustes del navegador y volvé a abrir el link.</p></noscript>
 <script src="viejo.js"></script>
-<script type="module" src="app.js?v=4bc583ab"></script>
+<script type="module" src="app.js?v=656a7dd4"></script>
 </body>
 </html>
